@@ -1,0 +1,278 @@
+/* ============================================================
+   AIGP 備考系統 — 陪伴精靈／編注者寄語／考場／授權浮水印
+   宋代美學：宣紙 #F7F4EC、松煙墨 #1E1C19、硃砂 #9A3B32
+   無圓角、無陰影、無漸層；字級下限 14px（浮水印除外）
+   ============================================================ */
+
+/* ── 懸浮陪伴精靈「小守護」 ─────────────────────────── */
+#aigpMascot{
+  position:fixed; bottom:30px; right:30px; width:150px;
+  z-index:9999; cursor:pointer; user-select:none; touch-action:pan-y;
+  /* 玄金：沉穩呼吸，不輕浮 */
+  animation:mascotBreathe 4.6s ease-in-out infinite;
+  -webkit-tap-highlight-color:transparent;
+  will-change:transform;
+}
+#aigpMascot .mascot-img{
+  display:block; width:100%; height:auto;
+  transition:transform .3s ease;
+  filter:none;
+}
+#aigpMascot:hover .mascot-img{ transform:scale(1.05); }
+#aigpMascot.is-happy{ animation:mascotBounce .68s cubic-bezier(.28,.84,.42,1) both; }
+#aigpMascot.is-shake{ animation:mascotShake .62s ease-in-out both; }
+/* 點擊：360° 前滾翻 0.8 秒，結束後才彈出微學習對話框 */
+#aigpMascot.is-rolling{ animation:mascotRoll .8s cubic-bezier(.32,.06,.36,1) both; }
+/* AEGIS-V3：讓玄金滾蛋 — 往右下翻滾離場後收起 */
+#aigpMascot.is-gone{ animation:mascotRollAway .9s cubic-bezier(.55,.06,.68,.19) both; pointer-events:none; }
+@keyframes mascotBreathe{
+  0%,100%{ transform:translateY(0); }
+  50%    { transform:translateY(-6px); }
+}
+@keyframes mascotRoll{
+  0%  { transform:translateY(0) rotate(0deg) scale(1); }
+  50% { transform:translateY(-26px) rotate(180deg) scale(1.08); }
+  100%{ transform:translateY(0) rotate(360deg) scale(1); }
+}
+@keyframes mascotRollAway{
+  0%  { transform:translate(0,0) rotate(0deg) scale(1); opacity:1; }
+  100%{ transform:translate(190px,90px) rotate(720deg) scale(.35); opacity:0; }
+}
+@keyframes mascotBounce{
+  0%  { transform:translateY(0) scale(1); }
+  28% { transform:translateY(-24px) scale(1.06); }
+  52% { transform:translateY(2px) scale(.98); }
+  74% { transform:translateY(-9px) scale(1.02); }
+  100%{ transform:translateY(0) scale(1); }
+}
+@keyframes mascotShake{
+  0%,100%{ transform:translateX(0) rotate(0); }
+  18% { transform:translateX(-8px) rotate(-3deg); }
+  38% { transform:translateX(7px) rotate(3deg); }
+  58% { transform:translateX(-5px) rotate(-2deg); }
+  78% { transform:translateX(4px) rotate(1deg); }
+}
+
+/* 對話框：圖片正上方、宣紙白、極細松煙墨邊；名字列用普魯士藍＋暗金標識玄金 */
+.mascot-bubble{
+  position:absolute; bottom:100%; right:0; margin-bottom:12px;
+  width:286px; max-width:min(286px,76vw);
+  padding:0; box-sizing:border-box;
+  background:#F7F4EC; border:1px solid #1E1C19; border-radius:0;
+  box-shadow:none;
+  font-family:var(--serif);
+  font-size:15px; line-height:1.85; color:#3B3732;
+  letter-spacing:.03em; text-wrap:balance;
+  opacity:0; visibility:hidden;
+  transition:opacity .35s ease, visibility .35s ease;
+  pointer-events:none;
+}
+.mascot-bubble.show{ opacity:1; visibility:visible; pointer-events:auto; }
+.mascot-bubble .mascot-name{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  background:#1B2A41; color:#D8B26A;
+  font-family:var(--serif);
+  font-size:14px; font-weight:500; letter-spacing:.12em;
+  padding:7px 14px; border-bottom:1px solid #1E1C19;
+}
+.mascot-bubble .mascot-text{ padding:12px 15px 14px; }
+/* AEGIS-V3：氣泡上的「別再提醒／讓玄金滾蛋」 */
+.mascot-acts{ display:inline-flex; align-items:center; gap:6px; letter-spacing:0; }
+.mascot-act{
+  pointer-events:auto; cursor:pointer; font:inherit;
+  font-size:11.5px; line-height:1.3; letter-spacing:.02em;
+  color:#E4C67A; background:transparent;
+  border:1px solid rgba(228,198,122,.45); border-radius:0;
+  padding:2px 6px; white-space:nowrap;
+}
+.mascot-act:hover{ background:rgba(228,198,122,.16); }
+.mascot-act:focus-visible{ outline:1px solid #E4C67A; outline-offset:1px; }
+/* 右下角極淡的復原入口：不再是內文 Footer 重疊，也不遮左側清白聲明 */
+#aigpMascotBack{
+  position:fixed; right:14px; left:auto; bottom:14px; z-index:9998;
+  font-family:var(--serif);
+  font-size:12px; letter-spacing:.06em; color:#5C574F;
+  background:rgba(247,244,236,.9); border:1px solid rgba(30,28,25,.3); border-radius:0;
+  padding:3px 9px; cursor:pointer; opacity:.68;
+}
+#aigpMascotBack:hover{ opacity:1; color:#1B2A41; }
+@media print{ #aigpMascotBack{ display:none !important; } }
+body.exam-mode #aigpMascotBack{ display:none !important; }
+/* AEGIS-V2：英文口訣提醒氣泡 */
+.mascot-bubble.is-tip .mascot-name{ background:#3A2E1B; color:#E4C67A; }
+.mascot-bubble.is-tip .mascot-text{ font-size:14px; line-height:1.7; }
+.mascot-bubble.is-tip .mascot-mn-tag{
+  display:inline-block; margin-bottom:6px; padding:1px 7px;
+  border:1px solid #B08A3E; color:#7A5A1E; font-size:12px; letter-spacing:.08em;
+}
+.mascot-bubble.is-tip .mascot-en{
+  color:#1B2A41; font-family:var(--serif);
+  font-size:15px; font-weight:600; letter-spacing:.02em;
+}
+/* 章節關鍵字解釋：考點展開，不是英文句子的字面翻譯 */
+.mascot-bubble.is-tip .mascot-key{
+  margin-top:7px; padding:7px 9px;
+  background:rgba(27,42,65,.06); border-left:2px solid #1B2A41;
+  font-size:12.5px; line-height:1.6; color:#3B3732;
+}
+.mascot-bubble.is-tip .mascot-key b{ color:#1B2A41; font-weight:600; }
+.mascot-bubble.is-tip .mascot-sc{ margin-top:5px; color:#5A5348; font-size:13px; }
+.mascot-bubble::after{
+  content:""; position:absolute; right:26px; bottom:-7px;
+  width:12px; height:12px; background:#F7F4EC;
+  border-right:1px solid #1E1C19; border-bottom:1px solid #1E1C19;
+  transform:rotate(45deg);
+}
+
+/* ── 編注者寄語（答錯解析卡片頂部） ─────────────────── */
+.editor-note{
+  font-family:var(--serif);
+  font-size:14px; line-height:1.85; color:#9A3B32;
+  letter-spacing:.04em; margin:0 0 15px; padding:2px 0 2px 13px;
+  border-left:2px solid rgba(154,59,50,.34);
+  background:rgba(154,59,50,.035);
+  text-wrap:pretty;
+}
+.editor-note .en-tag{
+  display:block; font-size:14px; letter-spacing:.22em;
+  color:#5C574F; margin-bottom:5px;
+}
+.editor-note .en-quote{ display:block; }
+
+/* ── 授權浮水印 ─────────────────────────────────────── */
+#aigpLicenseWatermark{
+  position:fixed; left:14px; bottom:8px; z-index:9997;
+  font-family:var(--serif);
+  font-size:12px; line-height:1.4; letter-spacing:.05em;
+  color:#5C574F; opacity:.56; pointer-events:none;
+  background:transparent;
+}
+@media print{ #aigpLicenseWatermark{ display:none !important; } }
+
+/* ── 考場模式 ───────────────────────────────────────── */
+body.exam-mode header,
+body.exam-mode nav,
+body.exam-mode .book-entry,
+body.exam-mode .codex-head,
+body.exam-mode #aigpMascot{ display:none !important; }
+body.exam-mode .wrap{ max-width:920px; padding-top:64px; }
+body.exam-mode [data-t]{ display:none !important; }
+
+#examTimer{
+  position:fixed; top:18px; right:24px; z-index:10000;
+  padding:9px 15px; background:#F7F4EC; border:1px solid #1E1C19;
+  font-family:var(--mono);
+  font-size:18px; letter-spacing:.1em; color:#1E1C19;
+  border-radius:0; box-shadow:none;
+}
+#examTimer .et-label{
+  font-family:var(--serif);
+  font-size:14px; letter-spacing:.18em; margin-right:9px; color:#5C574F;
+}
+#examTimer .et-leave{
+  margin-left:14px; padding:3px 10px; background:transparent;
+  border:1px solid #5C574F; color:#5C574F; border-radius:0;
+  font-family:inherit; font-size:14px; letter-spacing:.08em; cursor:pointer;
+}
+#examTimer.urgent{ color:#9A3B32; border-color:#9A3B32; animation:examBlink 1.4s steps(2,end) infinite; }
+@keyframes examBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
+
+.exam-overlay{
+  position:fixed; inset:0; z-index:10001;
+  background:rgba(30,28,25,.94); color:#F7F4EC;
+  display:flex; align-items:center; justify-content:center; padding:28px;
+  font-family:var(--serif);
+}
+.exam-overlay .eo-box{
+  width:100%; max-width:33em; padding:38px 34px;
+  border:1px solid rgba(247,244,236,.55); border-radius:0; box-shadow:none;
+  text-align:center;
+}
+.exam-overlay .eo-eyebrow{ display:block; font-size:14px; letter-spacing:.34em; color:#C9BFA9; margin-bottom:20px; }
+.exam-overlay h2{ font-weight:400; font-size:24px; letter-spacing:.16em; line-height:1.7; margin:0 0 18px; }
+.exam-overlay p{ font-size:15px; line-height:1.95; color:#DED7C7; margin:0 0 22px; text-wrap:balance; }
+.exam-overlay .eo-count{
+  font-family:var(--mono);
+  font-size:34px; letter-spacing:.14em; color:#F7F4EC; margin:6px 0 24px;
+}
+.exam-overlay button{
+  display:inline-block; margin:0 6px; padding:11px 26px;
+  background:#F7F4EC; color:#1E1C19; border:1px solid #F7F4EC;
+  border-radius:0; box-shadow:none; cursor:pointer;
+  font-family:inherit; font-size:15px; letter-spacing:.16em;
+}
+.exam-overlay button.ghost{ background:transparent; color:#F7F4EC; border-color:rgba(247,244,236,.5); }
+.exam-overlay button:disabled{ opacity:.4; cursor:not-allowed; }
+@media print{ .exam-overlay,#examTimer{ display:none !important; } }
+
+/* ── 升溫文案：共情・陪伴・人味 ─────────────────────── */
+.ch-title.warm{
+  font-size:clamp(24px,3.2vw,34px); line-height:1.6;
+  max-width:34ch; font-weight:400; letter-spacing:.04em;
+}
+.ch-warm{
+  display:block; font-size:clamp(16px,1.8vw,19px); font-weight:400;
+  line-height:1.85; letter-spacing:.1em; color:#5C574F;
+  margin-bottom:12px;
+}
+.ch-warm::before{ content:"「"; color:#9A3B32; }
+.ch-warm::after { content:"」"; color:#9A3B32; }
+.rj-warm{
+  font-family:var(--serif);
+  font-size:15px; line-height:1.95; letter-spacing:.05em;
+  color:#5C574F; text-align:center; text-wrap:balance;
+  margin:0 auto 16px; max-width:30em;
+}
+.rj-warm b{ color:#9A3B32; font-weight:500; }
+.sign-warm{
+  font-family:var(--serif);
+  font-size:15px; line-height:1.95; letter-spacing:.05em;
+  color:#3B3732; text-align:center; text-wrap:balance;
+  margin:0 0 18px;
+}
+.sign-warm .sw-note{ display:block; font-size:14px; color:#5C574F; margin-top:6px; }
+.endnote .sign-warm{ margin:0 auto 22px; }
+footer .sign-warm{ text-align:left; margin:0 0 20px; }
+
+/* 卷軸已展開 */
+.aigp-scroll{
+  position:fixed; inset:0; z-index:10003;
+  background:rgba(30,28,25,.58);
+  display:flex; align-items:center; justify-content:center; padding:24px;
+}
+.aigp-scroll .as-box{
+  width:100%; max-width:30em; padding:38px 32px 30px; box-sizing:border-box;
+  background:#F7F4EC; border:1px solid #1E1C19; border-radius:0; box-shadow:none;
+  text-align:center; font-family:var(--serif);
+  animation:asRise .5s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes asRise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+.aigp-scroll .as-eyebrow{
+  display:block; font-size:14px; letter-spacing:.34em; color:#9A3B32; margin-bottom:20px;
+}
+.aigp-scroll p{
+  font-size:16.5px; line-height:2; letter-spacing:.05em; color:#1E1C19;
+  margin:0 0 26px; text-wrap:balance;
+}
+.aigp-scroll button{
+  padding:10px 30px; background:transparent; color:#1E1C19;
+  border:1px solid #1E1C19; border-radius:0; box-shadow:none; cursor:pointer;
+  font-family:inherit; font-size:15px; letter-spacing:.2em;
+}
+.aigp-scroll button:hover{ background:#1E1C19; color:#F7F4EC; }
+
+/* ── 手機 ───────────────────────────────────────────── */
+@media(max-width:520px){
+  .ch-title.warm{ font-size:23px; line-height:1.62; max-width:100%; }
+  .ch-warm{ font-size:15px; }
+  .rj-warm,.sign-warm{ font-size:14px; line-height:1.9; }
+  .aigp-scroll .as-box{ padding:30px 22px 24px; }
+  .aigp-scroll p{ font-size:15px; }
+  #aigpMascot{ width:100px; bottom:18px; right:14px; }
+  .mascot-bubble{ width:230px; font-size:14px; }
+  .mascot-bubble .mascot-name{ font-size:14px; padding:6px 12px; }
+  .mascot-bubble .mascot-text{ padding:10px 13px 12px; }
+  #examTimer{ top:10px; right:10px; font-size:16px; padding:7px 11px; }
+  body.exam-mode .wrap{ padding-top:56px; }
+  .exam-overlay .eo-box{ padding:30px 22px; }
+}

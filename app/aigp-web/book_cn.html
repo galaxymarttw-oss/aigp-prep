@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>治理者法典｜公开本・AIGP 备考卷首</title>
+<style>
+  :root{
+    --paper:#F7F4EC;
+    --ink-1:#1E1C19; --ink-2:#3B3732; --ink-3:#5C574F;
+    --ink-4:#8C867B; --ink-5:#C4BFB3;
+    --rule:rgba(30,28,25,.16); --rule-faint:rgba(30,28,25,.075);
+    --cinnabar:#9A3B32;
+    --ming:"Songti TC","Noto Serif CJK TC","Source Han Serif TC","PMingLiU","SimSun",serif;
+    --didone:"Didot","Bodoni MT","Bodoni 72","Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink-1);font-family:var(--ming);font-size:16.5px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+  .sheet{max-width:1120px;margin:0 auto;padding:0 12vw 140px}
+  .inner{max-width:33em;margin:0 auto}
+  a{color:inherit}
+
+  .masthead{display:flex;justify-content:space-between;gap:20px;padding:34px 0 0;font-family:var(--didone);font-size:14px;letter-spacing:.18em;color:var(--ink-4)}
+  .masthead span:last-child{text-align:right}
+
+  header{padding:150px 0 0;text-align:center}
+  .eyebrow{font-family:var(--didone);font-size:14px;letter-spacing:.26em;color:var(--ink-4);margin-bottom:58px}
+  h1{font-size:clamp(42px,6.4vw,66px);font-weight:400;line-height:1.3;margin:0 0 36px;letter-spacing:.22em;text-indent:.22em}
+  .hero-line{font-size:18px;color:var(--ink-2);line-height:2.15;letter-spacing:.1em;margin:0 auto;max-width:26em}
+  .hero-sub{font-size:14.5px;color:var(--ink-3);line-height:2.1;letter-spacing:.05em;margin:34px auto 0;max-width:29em}
+  .edition{font-family:var(--didone);font-size:14px;letter-spacing:.2em;color:var(--ink-4);margin-top:48px}
+  .ridge{display:block;width:100%;height:auto;margin:76px 0 0}
+
+  .toc{margin:104px auto 0;padding:0;list-style:none;text-align:center;max-width:26em}
+  .toc li{padding:9px 0;font-size:14px;color:var(--ink-3);letter-spacing:.14em}
+  .toc a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color .5s cubic-bezier(.22,1,.36,1)}
+  .toc a:hover{border-bottom-color:var(--ink-4)}
+  .toc .n{font-family:var(--didone);font-size:14px;letter-spacing:.14em;color:var(--ink-4);margin-right:16px}
+
+  section{padding:116px 0 0}
+  .sec-no{display:block;text-align:center;font-family:var(--didone);font-size:14px;letter-spacing:.22em;color:var(--ink-4);margin-bottom:18px}
+  h2{font-size:25px;font-weight:400;margin:0 0 38px;letter-spacing:.15em;text-align:center}
+  h3{font-size:17px;font-weight:400;margin:44px 0 14px;letter-spacing:.1em}
+  p{margin:0 0 24px}
+  .lede{font-size:17px;color:var(--ink-2);line-height:2.1}
+  .ink3{color:var(--ink-3)}
+  .quote{margin:44px 0;padding:2px 0 2px 28px;border-left:1px solid var(--ink-5);font-size:18px;line-height:2;color:var(--ink-2)}
+  .quote cite{display:block;font-style:normal;font-family:var(--didone);font-size:14px;letter-spacing:.26em;color:var(--ink-4);margin-top:16px}
+
+  .volumes{margin:34px 0 0}
+  .vol{display:grid;grid-template-columns:54px 1fr;gap:22px;padding:20px 0;border-top:1px solid var(--rule-faint);align-items:baseline}
+  .vol:last-child{border-bottom:1px solid var(--rule-faint)}
+  .vol .v{font-family:var(--didone);font-size:17px;letter-spacing:.16em;color:var(--ink-3)}
+  .vol .t{font-size:16.5px}
+  .vol .d{display:block;font-size:14px;color:var(--ink-4);letter-spacing:.05em;margin-top:7px;line-height:1.85}
+
+  .planches{margin:38px 0 0}
+  .pl{padding:0 0 44px}
+  .pl .no{font-family:var(--didone);font-size:14px;letter-spacing:.3em;color:var(--ink-4);margin-bottom:14px}
+  .pl h3{margin:0 0 16px}
+  .pl p{font-size:15px;color:var(--ink-2);line-height:2}
+  .pl .line{font-size:14px;color:var(--ink-3);line-height:1.95;margin:0;padding-left:16px;border-left:1px solid var(--ink-5)}
+  .pl .line + .line{margin-top:10px}
+
+  .notice{margin:44px 0 0;padding-top:26px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-4);line-height:2}
+
+  .colophon{margin:130px 0 0;padding-top:44px;border-top:1px solid var(--rule)}
+  .colophon .post{font-size:14.5px;color:var(--ink-2);line-height:2.1;max-width:24em;margin-left:auto;text-align:left}
+  .colophon .sign{margin:30px 0 0;font-size:14px;color:var(--ink-2);letter-spacing:.16em;line-height:2;text-align:right}
+  .colophon .sign small{display:block;font-size:14px;color:var(--ink-4);letter-spacing:.08em;margin-top:6px}
+  .colophon .invite{margin:54px 0 0;text-align:center;font-size:14px;color:var(--ink-3);letter-spacing:.08em}
+  .tlink{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--ink-4);padding-bottom:3px;transition:border-color .5s cubic-bezier(.22,1,.36,1)}
+  .tlink:hover{border-bottom-color:var(--ink-1)}
+  .seal{width:46px;height:46px;border:1px solid var(--cinnabar);color:var(--cinnabar);display:flex;align-items:center;justify-content:center;font-size:17px;margin:58px auto 0;transform:rotate(-2deg)}
+
+  .spec{margin:130px 0 0;padding-top:40px;border-top:1px solid var(--rule)}
+  .spec .k{font-family:var(--didone);font-size:14px;letter-spacing:.32em;color:var(--ink-4);text-align:center;margin-bottom:10px}
+  .spec .note{font-size:14px;color:var(--ink-4);text-align:center;margin-bottom:34px;line-height:1.9}
+  table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.85}
+  th{text-align:left;font-family:var(--didone);font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-4);font-weight:400;padding:0 12px 12px 0;border-bottom:1px solid var(--rule)}
+  td{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule-faint);color:var(--ink-2);vertical-align:top}
+  td:first-child{color:var(--ink-3);white-space:nowrap;font-size:14px}
+  .mono{font-family:var(--didone);font-size:14px;letter-spacing:.03em;color:var(--ink-3)}
+
+  .reveal{opacity:1;transform:none}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  @media (max-width:700px){
+    body{font-size:16px}
+    .sheet{padding:0 8vw 90px}
+    .masthead{flex-direction:column;text-align:center}.masthead span:last-child{text-align:center}
+    header{padding:92px 0 0}
+    section{padding:80px 0 0}
+    .vol{grid-template-columns:38px 1fr;gap:14px}
+    .colophon .post{max-width:none}
+    table{font-size:14px}
+  }
+  @media print{body{background:#fff}.sheet{padding:0}.reveal{opacity:1;transform:none}section{break-inside:avoid}}
+
+  
+  #rujuanModal{
+    display:none;                       /* 預設隱藏 */
+    position:fixed; inset:0; z-index:9999;
+    align-items:center; justify-content:center; padding:16px;
+    background:rgba(0,0,0,.6);          /* 半透明黑遮罩 */
+  }
+  .rj-panel{
+    position:relative; width:min(100%,420px);
+    max-height:calc(100vh - 32px);
+    max-height:calc(100dvh - 32px);     /* 手機瀏覽器列不遮內容 */
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+    background:#F7F4EC; border:1px solid #3B3732;
+    border-radius:0; box-shadow:none;
+    padding:40px 28px 32px; font-family:var(--ming);
+  }
+  .rj-close{
+    position:absolute; top:8px; right:12px;
+    background:none; border:0; padding:6px 8px; margin:0;
+    font:16px/1 var(--ming); color:#3B3732; cursor:pointer;
+  }
+  .rj-title{
+    margin:0 0 30px; text-align:center; font-family:var(--ming);
+    font-weight:400; font-size:17px; line-height:1.6;
+    letter-spacing:.3em; text-indent:.3em; color:#1E1C19;
+  }
+  .rj-qrs{display:flex; justify-content:center; margin:0 0 30px}
+  .rj-qr{flex:0 1 170px; min-width:0; text-align:center}
+  .rj-qr img{display:block; width:100%; max-width:170px; height:auto; margin:0 auto; border:0}
+  .rj-label{display:block; margin-top:9px; font-size:14px; letter-spacing:.18em; color:#5C574F}
+  .rj-fallback{
+    display:flex; align-items:center; justify-content:center;
+    width:100%; max-width:170px; height:170px; margin:0 auto;
+    border:1px solid rgba(30,28,25,.16);
+    font-size:14px; line-height:1.8; letter-spacing:.08em; color:#5C574F;
+  }
+  .rj-note{
+    margin:0; font-family:var(--ming); font-size:14px; line-height:1.8;
+    letter-spacing:.04em; color:#5C574F; text-align:center;
+  }
+  .rj-note a{color:#5C574F; text-decoration:none; border-bottom:1px solid #C4BFB3}
+  @media (max-width:420px){
+    .rj-panel{padding:36px 18px 26px}
+    .rj-qrs{margin:0 0 26px}
+    .rj-qr{flex-basis:150px}
+    .rj-fallback{height:150px}
+    .rj-title{font-size:15px; letter-spacing:.2em; text-indent:.2em}
+  }
+
+  /* 字體與 UI 對位：中文明體；拉丁、編號與版權行 Didot 系；最小可讀字級 14px */
+  .rj-panel{letter-spacing:.03em}
+  .rj-title{font-size:19px;letter-spacing:.28em;text-indent:.28em}
+  .rj-close{font-size:18px;color:#5C574F}
+  .rj-label{font-size:14px}
+  .rj-note{font-size:14px;line-height:1.8;max-width:30em;margin:0 auto}
+  .endnote{
+    margin:120px 0 0;padding:26px 0 44px;
+    border-top:1px solid var(--rule);
+    text-align:center;font-family:var(--ming);
+    font-size:14px;line-height:1.9;letter-spacing:.04em;color:var(--ink-3);
+  }
+  .endnote p{margin:0 0 7px}
+  .endnote .cr{font-size:14px;letter-spacing:.08em;color:var(--ink-3);margin-top:16px}
+  @media (max-width:420px){
+    .rj-title{font-size:17px}
+    .rj-note{font-size:14px}
+    .endnote{margin-top:88px;font-size:14px}
+  }
+
+  /* VERSION-COLOR START */
+  .vbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule-faint);font-size:14px;letter-spacing:.1em;color:var(--ink-3)}
+  .vbar .vname{font-size:15px;letter-spacing:.22em}
+  .vbar .vright{display:flex;align-items:center;gap:12px;font-family:var(--didone);font-size:14px;letter-spacing:.12em}
+  .vbar .swatch{display:inline-block;width:28px;height:2px}
+  .key{border-bottom-width:1px;border-bottom-style:solid;padding-bottom:2px}
+  .version-note{margin:0 auto;max-width:30em;text-align:center;font-size:14px;line-height:2;color:var(--ink-3)}
+  .soft-lead{margin:6px auto 0;max-width:34em;text-align:center;font-size:13px;line-height:1.8;color:var(--ink-3)}
+  .soft-lead a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--ink-4)}
+  .soft-lead a:hover{color:var(--ink-1);border-bottom-color:var(--ink-1)}
+  .fulladd{margin-top:30px;color:var(--ink-2)}
+  .edition-public .vbar{border-top-color:#2F4B6E}
+  .edition-public .vbar .vname,.edition-public .sec-no,.edition-public .toc .n,.edition-public .key{color:#2F4B6E}
+  .edition-public .vbar .swatch{background:#2F4B6E}
+  .edition-public .key{border-bottom-color:rgba(47,75,110,.5)}
+  .edition-full .vbar{border-top-color:#9A3B32}
+  .edition-full .vbar .vname,.edition-full .sec-no,.edition-full .toc .n,.edition-full .key{color:#9A3B32}
+  .edition-full .vbar .swatch{background:#9A3B32}
+  .edition-full .key{border-bottom-color:rgba(154,59,50,.5)}
+  .rj-price{margin:0 0 22px;text-align:center;font-size:14px;letter-spacing:.12em;color:var(--ink-2)}
+  .rj-price b{font-family:var(--didone);font-weight:400;font-size:22px;letter-spacing:.04em;margin:0 5px;color:var(--ink-1)}
+  .readrule{margin-top:26px;padding-top:20px;border-top:1px solid var(--rule-faint);line-height:2}
+  @media (max-width:420px){.vbar{flex-direction:column;align-items:flex-start;gap:8px}}
+  /* VERSION-COLOR END */
+
+  /* ENTRIES START ── 卷冊式單欄目錄：條目在左、小字注在右 */
+  .entry-grid{display:block;margin:34px 0 0;border-top:1px solid var(--rule)}
+  .entry{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:17px 0;border-bottom:1px solid var(--rule-faint);text-decoration:none;color:var(--ink-1)}
+  .entry .en{font-size:17px;letter-spacing:.08em;color:#2F4B6E;white-space:nowrap}
+  .entry .ed{font-size:15px;line-height:1.9;color:var(--ink-3);text-align:right}
+  .entry:hover .en,.entry:focus-visible .en{text-decoration:underline;text-underline-offset:4px}
+  .edition-full .entry .en{color:#9A3B32}
+  .entry-hint{margin:22px 0 0;font-size:15px;line-height:1.9;color:var(--ink-3)}
+  @media (max-width:520px){
+    .entry{flex-direction:column;align-items:flex-start;gap:4px;padding:15px 0}
+    .entry .ed{text-align:left}
+  }
+  /* ENTRIES END */
+
+  /* V7 START ── 宋代刻本：內文小字 14 → 15、淡灰字加深，裝飾編號仍 14 */
+  .hero-sub,.vol .d,.pl .line,.notice,.colophon .post,.colophon .invite,
+  .rj-note,.rj-label,.rj-fallback,.endnote,.endnote .cr,
+  .vbar,.version-note,.rj-price,.entry .ed,.entry-hint,
+  table,td:first-child,.mono{font-size:15px}
+  .vol .d,.notice{color:var(--ink-3)}
+  .rj-note{line-height:1.9;max-width:28em;margin:0 auto;text-wrap:balance}
+  .entry .ed,.entry-hint{line-height:1.9}
+  @media (max-width:420px){
+    .rj-title{font-size:17px}
+    .rj-note{font-size:15px}
+    .endnote{margin-top:88px;font-size:15px}
+  }
+  /* V7 END */
+/* DEPLOY-BOOK START */
+.endnote .backline{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule-faint)}
+.endnote .backline a{color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--ink-5);margin:0 7px;white-space:nowrap}
+.samplenote{margin:22px auto 0;max-width:33em;text-align:center;font-size:15px;line-height:1.9;letter-spacing:.04em;color:var(--cinnabar)}
+.rj-report{margin-top:15px!important;font-size:14px!important}
+.rj-report a{color:var(--cinnabar);border-bottom-color:var(--cinnabar)}
+/* GATE-CSS START */
+.gate-panel{max-width:33em;margin:64px auto 0;padding:34px 30px 30px;border:1px solid var(--rule)}
+.gate-eyebrow{display:block;text-align:center;font-size:14px;letter-spacing:.3em;color:var(--ink-4)}
+.gate-panel h2{text-align:center;font-weight:400;font-size:22px;letter-spacing:.22em;margin:16px 0 20px}
+.gate-lede{font-size:15px;line-height:1.9;color:var(--ink-3);margin:0 0 26px;text-wrap:balance}
+.gate-panel label{display:block;margin:0 0 18px;font-size:15px;letter-spacing:.08em;color:var(--ink-3)}
+.gate-panel label span{display:block;margin-bottom:7px}
+.gate-panel input,.gate-panel textarea{width:100%;padding:10px 12px;background:transparent;border:1px solid var(--rule);border-radius:0;box-shadow:none;font:inherit;font-size:15px;line-height:1.7;color:var(--ink-1);-webkit-appearance:none;appearance:none}
+.gate-panel textarea{resize:vertical;min-height:82px;word-break:break-all}
+.gate-panel input:focus,.gate-panel textarea:focus{outline:none;border-color:var(--cinnabar)}
+.gate-panel button{display:block;width:100%;margin:4px 0 0;padding:11px 0;background:var(--ink-2);color:var(--paper);border:1px solid var(--ink-2);border-radius:0;box-shadow:none;font:inherit;font-size:15px;letter-spacing:.2em;cursor:pointer}
+.gate-panel button:disabled{opacity:.5;cursor:wait}
+.gate-msg{min-height:1.9em;text-align:center;font-size:15px;color:#2F4B6E;margin:14px 0 0}
+.gate-msg.is-bad{color:var(--cinnabar)}
+.gate-links{text-align:center;font-size:14px;color:var(--ink-3);margin:20px 0 0;line-height:2}
+.gate-links a{color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--ink-5);margin:0 5px;white-space:nowrap}
+.gate-stamp{text-align:center;font-size:14px;letter-spacing:.08em;color:var(--cinnabar);margin:28px 0 0}
+#book-body{padding-top:8px}
+@media(max-width:520px){.gate-panel{padding:28px 20px 24px;margin-top:46px}}
+/* GATE-CSS END */
+/* DEPLOY-BOOK END */
+</style>
+<!-- DEPLOY-META START -->
+<meta name="description" content="治理者法典公开本：IAPP AIGP BoK v2.1 四大领域、13 项能力指标、翻面背诵、选择题与模拟法庭入口。永久公开，不需注册。朱贞佑 Chen Yu Chu PMP, ACP 编注。">
+<meta name="author" content="朱貞佑 Chen Yu Chu">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://aigp-exam-prep.app.workbuddy.host/book_cn.html?sharecode=GKWM77F4DJ">
+<link rel="alternate" hreflang="zh-CN" href="https://aigp-exam-prep.app.workbuddy.host/book_cn.html?sharecode=GKWM77F4DJ">
+<link rel="alternate" hreflang="zh-Hant" href="https://aigp-exam-prep.app.workbuddy.host/book.html?sharecode=GKWM77F4DJ">
+<meta property="og:title" content="治理者法典｜公开本・AIGP 备考卷首">
+<meta property="og:description" content="治理者法典公开本：IAPP AIGP BoK v2.1 四大领域、13 项能力指标、翻面背诵、选择题与模拟法庭入口。永久公开，不需注册。朱贞佑 Chen Yu Chu PMP, ACP 编注。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<!-- DEPLOY-META END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FEATURES-HEAD START -->
+<link rel="stylesheet" href="features.css?sharecode=GKWM77F4DJ">
+
+<!-- FEATURES-HEAD END -->
+  <link rel="stylesheet" href="app-shell.css?sharecode=GKWM77F4DJ&v=20261202a">
+</head>
+<body>
+<div class="sheet edition-public"><div class="inner">
+
+<div class="masthead">
+  <span>治理者法典</span>
+  <span>公开本　<span class="key">永久公开</span></span>
+</div>
+
+<div class="vbar"><span class="vname">公开本</span><span class="vright">永久公开・不需注册<span class="swatch"></span></span></div>
+
+<header>
+  <div class="eyebrow">AIGP　2026 BoK v2.1</div>
+  <h1>治理者法典</h1>
+  <p class="hero-line">为考得过，<br>也为能对一套系统下判断。</p>
+  <p class="hero-sub">四大领域、13 项能力指标、73 张卡、164 道练习题，以及模拟法庭三则命题。</p>
+<p class="version-note">公开本：<span class="key">题目与卡片全部公开</span>。。</p>
+
+</header>
+
+<ul class="toc">
+  <li><span class="n">I</span><a href="#fanli">关于本站</a></li>
+  <li><span class="n">II</span><a href="#volumes">四大领域・13 项能力指标</a></li>
+  <li><span class="n">·</span><a href="#entries">功能入口</a></li>
+  <li><span class="n">III</span><a href="#planches">模拟法庭</a></li>
+  <li><span class="n">IV</span><a href="#colophon">结语</a></li>
+</ul>
+
+<section class="reveal" id="fanli">
+  <span class="sec-no">I · 说 明</span><h2>关于本站</h2>
+  <p class="lede">治理判断不该是少数人的特权。</p>
+  <p>本站<span class="key">永久公开，不需注册</span>。内容：四大领域、13 项能力指标、73 张卡、164 道练习题与模拟法庭三则命题。</p>
+  <p>名称、顺序与题数沿用考纲，不另立分类。</p>
+  <p class="ink3" style="font-size:15px">模拟法庭三则命题、练习题 164 题，<span class="key">全部公开</span>。</p>
+  <p>所有内容都写在页面上，没有客服、没有预约。</p>
+  <p class="notice">非 IAPP 官方教材，与 IAPP 及任何第三方讲师无关，不保证通过。编者为 PMP、ACP 持证者。</p>
+</section>
+
+<section class="reveal" id="volumes">
+  <span class="sec-no">II · 四 大 领 域</span><h2>四大领域与 13 项能力指标</h2>
+  <div class="volumes">
+    <div class="vol"><span class="v">I</span><div class="t">Domain I　AI 治理基础<span class="d">Foundations of AI governance，16–20 题：理解 AI 是什么、为何需要治理；建立并传达组织对 AI 治理的期待；建立贯穿 AI 生命周期的政策与程序。</span></div></div>
+    <div class="vol"><span class="v">II</span><div class="t">Domain II　法律、标准与框架<span class="d">Laws, standards and frameworks，19–23 题：既有资料隐私法如何适用于 AI；其他既有法律如何适用于 AI；AI 专属法律的主要要素；主要产业标准与工具。</span></div></div>
+    <div class="vol"><span class="v">III</span><div class="t">Domain III　治理 AI 开发<span class="d">Governing AI development，21–25 题：治理 AI 系统的设计与建置；治理训练与测试阶段资料的收集与使用；治理发布、监控与维护。</span></div></div>
+    <div class="vol"><span class="v">IV</span><div class="t">Domain IV　治理 AI 部署与使用<span class="d">Governing AI deployment and use，21–25 题：评估与部署决策相关的关键因素与风险；执行评估 AI 系统的关键活动；治理 AI 系统的部署与使用。</span></div></div>
+  </div>
+  <p class="ink3" style="font-size:14px;margin-top:30px">13 项能力指标（编码与名称一仍其旧）：<br>I.A 理解 AI 是什么、为何需要治理　／　I.B 建立并传达组织对 AI 治理的期待　／　I.C 建立贯穿 AI 生命周期的政策与程序<br>II.A 既有资料隐私法如何适用于 AI　／　II.B 其他既有法律如何适用于 AI　／　II.C AI 专属法律的主要要素　／　II.D 主要产业标准与工具<br>III.A 治理 AI 系统的设计与建置　／　III.B 治理训练与测试阶段资料的收集与使用　／　III.C 治理发布、监控与维护<br>IV.A 评估与部署决策相关的关键因素与风险　／　IV.B 执行评估 AI 系统的关键活动　／　IV.C 治理 AI 系统的部署与使用</p>
+  <p class="ink3" style="font-size:14px;margin-top:18px">三层记忆架构：① 能力指标（13 张）→ ② 知识主题（38 张，附 BoK 官方原文对照）→ ③ 术语定义（22 张），共 73 张。原有功能模组亦一仍其旧：选择题练习 164 题、模拟法庭命题、繁简双版本。</p>
+  <p class="ink3" style="font-size:14px;margin-top:18px">公开本含<span class="key">四大领域、73 张卡与 164 道练习题</span>。</p>
+</section>
+
+<section class="reveal" id="entries">
+<span class="sec-no">补 遗 ・ 入 口</span><h2>功能入口</h2>
+<p class="lede">卡片、练习题与其余功能都在线上站，点选即前往。</p>
+<div class="entry-grid">
+<a class="entry" href="https://aigp-exam-prep.app.workbuddy.host/?sharecode=GKWM77F4DJ&tab=flash" target="_blank" rel="noopener"><span class="en">翻面背诵 <span aria-hidden="true">→</span></span><span class="ed">73 张卡・三层记忆架构</span></a>
+<a class="entry" href="https://aigp-exam-prep.app.workbuddy.host/?sharecode=GKWM77F4DJ&tab=quiz" target="_blank" rel="noopener"><span class="en">选择题练习 <span aria-hidden="true">→</span></span><span class="ed">164 题・逐题作答</span></a>
+<a class="entry" href="https://aigp-exam-prep.app.workbuddy.host/?sharecode=GKWM77F4DJ&tab=court" target="_blank" rel="noopener"><span class="en">模拟法庭 <span aria-hidden="true">→</span></span><span class="ed">三则案例・下判断</span></a>
+</div>
+<p class="entry-hint">以上三项<span class="key">永久公开</span>。进站后若未自动切换，请点选该分页。</p>
+</section>
+
+<section class="reveal" id="planches">
+  <span class="sec-no">III · 模 拟 法 庭</span><h2>模拟法庭</h2>
+  <p class="lede">不是练习题，是三则等你下判断的案。每则先读事实，再选裁决，最后才看评语。</p>
+  <div class="planches">
+    <div class="pl">
+      <div class="no">案 例 一</div>
+      <h3>儿童 AI 陪伴・年龄保障</h3>
+      <p>一款主打情绪陪伴的对话产品，未做年龄验证，亦未告知长期情感依附风险；十三岁使用者出现明显依赖。平台主张其为 Deployer，模型由第三方提供。</p>
+      <p class="line">问：年龄验证与依附风险告知，落在 Provider 还是 Deployer？</p>
+      
+    </div>
+    <div class="pl">
+      <div class="no">案 例 二</div>
+      <h3>Agentic 交易代理・责任归属</h3>
+      <p>具自主下单权限的代理在无人覆核的情况下连动三笔交易造成损失。日志可追溯，但人为覆核点从未被定义。</p>
+      <p class="line">问：可追溯性等于可归责吗？覆核点该设在哪一层？</p>
+      
+    </div>
+    <div class="pl">
+      <div class="no">案 例 三</div>
+      <h3>医疗 AI・上市后监控失准</h3>
+      <p>辅助判读模型上线八个月后因资料分布漂移致敏感度下降，监测指标存在但未设通报门槛，临床端持续沿用旧阈值。</p>
+      <p class="line">问：变更管理与通报时限，谁负有第一时间的义务？</p>
+      
+    </div>
+  </div>
+  
+</section>
+
+<section class="reveal" id="colophon">
+  <div class="colophon">
+    <span class="sec-no">IV · 结 语</span><h2>编者的话</h2>
+    <p class="post">读这部卷的人是要考过的。所以练习题 164 题与模拟法庭三则命题，<span class="key">公开本一项都不能少</span>。不说「保证通过」，只把公开考纲读得慢的地方标出来。</p>
+    <p class="post">我是 PMP、ACP 的持证者。风险要登录、责任要归属、例外要处理，这是我在专案里养成的习惯。</p>
+    <div class="sign">Clare<small>PMP・ACP 持证　｜　二〇二六年十一月九日</small></div>
+  </div>
+</section>
+
+
+<footer class="endnote">
+<!-- WARM-SIGN START -->
+<p class="sign-warm">与你一起备考的编注者：朱贞佑 Chen Yu Chu · PMP · ACP<span class="sw-note">哪怕只帮到你考场上多答对一题，这本卷就没有白编。</span></p>
+<!-- WARM-SIGN END -->
+
+  <p>致谢｜感谢陈秋谷律师公开分享之学习笔记，为本站资料来源之一。</p>
+  <p>本站与 IAPP、陈秋谷律师均无关联，亦未获背书；非 IAPP 官方教材。</p>
+  <p class="cr">Copyright © 2026 朱贞佑 Chen Yu Chu PMP, ACP<br>版权所有 All rights reserved.</p>
+<!-- BACKLINE START -->
+<p class="backline"><a href="cn.html?lang=cn&sharecode=GKWM77F4DJ">返回备考系统</a>　·　</p>
+<!-- BACKLINE END -->
+</footer>
+</div></div>
+
+<!-- REVEAL-FALLBACK END -->
+
+<!-- FEATURES-BODY START -->
+
+<!-- FEATURES-BODY END -->
+</body>
+</html>

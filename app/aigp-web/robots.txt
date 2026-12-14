@@ -1,0 +1,50 @@
+# AIGP 備考系統 — robots.txt
+# Designed & Developed by 朱貞佑 Chen Yu Chu PMP, ACP
+
+User-agent: *
+Allow: /
+
+# 允許 AI 搜尋引擎爬蟲索引靜態內容與結構化資料
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Baiduspider-image
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+Sitemap: https://aigp-exam-prep.app.workbuddy.host/sitemap.xml

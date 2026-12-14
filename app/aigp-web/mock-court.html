@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGP 模擬法庭｜2026 BoK v2.1 實戰演練</title>
+<meta name="description" content="依據 EU AI Act 與陳秋谷律師實務框架，裁決 AI 合規爭議。10 個情境案例，附 BoK v2.1 能力指標對應與深度解析。Designed &amp; Developed by 朱貞佑 Chen Yu Chu PMP, ACP。">
+<meta name="keywords" content="AIGP,IAPP,AIGP備考,AI治理,AI合規,EU AI Act,模擬法庭,BoK v2.1,朱貞佑,Chen Yu Chu,PMP,ACP">
+<meta name="author" content="朱貞佑 Chen Yu Chu">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="copyright" content="Copyright © 2026 朱貞佑 Chen Yu Chu">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIGP Mock Court">
+<meta property="og:title" content="AIGP 模擬法庭｜2026 BoK v2.1 實戰演練">
+<meta property="og:description" content="依據 EU AI Act 與陳秋谷律師實務框架，裁決 AI 合規爭議。10 個案例，含 BoK v2.1 能力指標對應與深度解析。">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIGP 模擬法庭｜2026 BoK v2.1 實戰演練">
+<meta name="twitter:description" content="裁決 AI 合規爭議。10 個案例，含 BoK v2.1 能力指標對應與深度解析。">
+<link rel="canonical" href="https://aigp-exam-prep.app.workbuddy.host/mock-court.html?sharecode=GKWM77F4DJ">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1622'/%3E%3Cpath d='M16 7v18M8 11h16M11 11l-3.5 6h7zM21 11l-3.5 6h7zM11 25h10' stroke='%23C9A227' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   AIGP MOCK COURT — 美院級設計系統
+   Beaux-Arts 古典威嚴 × CAA 東方克制
+   ============================================================ */
+@import url('fonts/fonts.css');
+
+:root{
+  /* —— 色彩：暗夜金 —— */
+  --pb-900:#060B18;          /* 普魯士藍（極深，背景基底） */
+  --pb-800:#0A1128;          /* 普魯士藍（主背景） */
+  --pb-700:#101A38;          /* 卡片基底 */
+  --pb-600:#16224A;
+  --gold:#D4AF37;            /* 暗夜金 */
+  --gold-lt:#F3E5AB;         /* 香檳金（標題） */
+  --gold-dim:rgba(212,175,55,.30);
+  --gold-faint:rgba(212,175,55,.12);
+  --champagne:#F3E5AB;
+  --paper:#E2E8F0;           /* 灰白（正文，非純白） */
+  --paper-2:#B4C0D0;         /* 次級正文（提亮，對比 ≥7） */
+  --paper-3:#8896AC;         /* 三級輔助（提亮，對比 ≥4.5） */
+  --burgundy:#800020;        /* 勃根地紅（錯誤） */
+  --burgundy-lt:#B03050;
+  --forest:#2E4F4F;          /* 沉靜綠（正確） */
+  --forest-lt:#4E7F7A;
+  --steel:#6B7E96;           /* 灰藍（開發者標籤） */
+  --r:4px;                   /* 極微弱圓角，保持銳利 */
+  --r-s:3px;
+  --gap:40px;                /* 巴黎美院式留白 */
+  --serif-en:'Cinzel','Playfair Display',Georgia,'Times New Roman',serif;
+  --serif-cn:'Noto Serif TC','Songti SC','SimSun',serif;
+  --sans:'Inter','PingFang TC','Noto Sans TC','Microsoft JhengHei','Helvetica Neue',sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%; overflow-x:hidden}
+body{
+  font-family:var(--sans); color:var(--paper); line-height:1.78; min-height:100vh;
+  overflow-x:hidden; background:var(--pb-800);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+
+/* —— 背景：極深普魯士藍 + 暗金粉塵 —— */
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  animation:pushIn 3.4s cubic-bezier(.16,.72,.28,1) both}
+@keyframes pushIn{from{transform:scale(1.075)}to{transform:scale(1)}}
+.bg-dust{position:absolute;inset:-20%;display:block;width:140%;height:140%}
+
+/* 動態背景：桃花天秤卷軸（靜音循環，壓暗以保文字對比） */
+.court-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.46;filter:saturate(.95) brightness(.78);transform:scale(1.02)}
+.court-vmask{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 38%,rgba(6,11,24,.18) 0%,rgba(6,11,24,.58) 58%,rgba(6,11,24,.9) 100%)}
+@media(prefers-reduced-motion:reduce){.court-video{display:none}}
+
+.bg-vign{position:fixed;inset:0;z-index:3;pointer-events:none;
+  box-shadow:inset 0 0 200px 60px rgba(6,11,24,.9)}
+
+/* 進場：內容淡入上移（鏡頭推近由背景層 .bg-layer 負責） */
+.zoom-in{animation:zoomIn 1.5s cubic-bezier(.22,.61,.36,1) both}
+@keyframes zoomIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+
+/* —— 頂部：極細金線 + IN SESSION —— */
+.crown{position:relative;z-index:2;padding:0 20px}
+/* 返回按鈕：桌機版不需要（首頁以 iframe 內嵌），手機版才顯示 */
+.back-btn{
+  display:none; align-items:center; gap:6px; flex:none;
+  font-family:var(--serif-cn); font-size:13px; letter-spacing:.14em;
+  color:var(--paper-2); text-decoration:none; padding:6px 12px;
+  border:1px solid var(--gold-dim); border-radius:var(--r-s);
+  background:rgba(255,255,255,.03);
+  transition:border-color .4s ease, color .4s ease, background .4s ease;
+}
+.back-btn:hover{border-color:var(--gold); color:var(--gold-lt); background:rgba(212,175,55,.10)}
+.crown-line{
+  display:flex; align-items:center; gap:20px; padding:20px 0 18px;
+}
+.crown-line::before,.crown-line::after{
+  content:''; flex:1; height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim) 22%,var(--gold-dim) 78%,transparent);
+}
+.crown-badge{
+  font-family:var(--serif-en); font-size:11px; font-weight:600; letter-spacing:.42em;
+  color:var(--gold); text-transform:uppercase; white-space:nowrap;
+  padding:0 4px;
+}
+.crown-badge i{font-style:normal;color:var(--gold-lt);opacity:.75}
+
+/* —— 案卷庫（卡片）—— */
+.docket{
+  border:1px solid rgba(212,175,55,.42); border-radius:var(--r);
+  background:rgba(255,255,255,.045);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  padding:38px 40px; margin-bottom:var(--gap);
+  transition:box-shadow .5s ease, border-color .5s ease, transform .5s ease;
+  position:relative; overflow:hidden;
+}
+.docket:hover{
+  border-color:rgba(212,175,55,.55);
+  box-shadow:0 0 0 1px rgba(212,175,55,.16), 0 0 34px rgba(212,175,55,.13),
+             0 22px 60px rgba(0,0,0,.42);
+}
+/* 案卷編號 */
+.docket-tag{
+  font-family:var(--serif-en); font-size:12px; font-weight:600; letter-spacing:.24em; color:var(--gold);
+  text-transform:uppercase; margin-bottom:18px; display:flex; align-items:center; gap:14px;
+}
+.docket-tag::after{content:''; flex:1; height:1px; background:var(--gold-dim); opacity:.5}
+/* 標題層級 */
+.docket-title{
+  font-family:var(--serif-cn); font-size:28px; font-weight:700; color:var(--champagne);
+  letter-spacing:.1em; line-height:1.55; margin-bottom:20px;
+  text-shadow:0 1px 18px rgba(212,175,55,.20);
+}
+.docket-title em{font-style:normal; color:var(--gold-lt)}
+.docket-title .en{
+  display:block; font-family:var(--serif-en); font-size:13.5px; font-weight:500;
+  letter-spacing:.22em; color:var(--gold); opacity:.88; margin-top:12px; text-transform:uppercase;
+}
+.docket-body{font-family:var(--sans); font-size:15.5px; line-height:1.95; color:var(--paper); max-width:76ch}
+.docket-body b{color:var(--champagne); font-weight:600}
+
+/* 事實清單 */
+.facts{margin-top:26px; padding-top:24px; border-top:1px solid rgba(212,175,55,.16); display:grid; gap:12px}
+.fact{display:flex; gap:14px; align-items:flex-start; font-family:var(--sans); font-size:14px; color:var(--paper-2); line-height:1.78}
+.fact .fi{
+  flex:none; width:24px; height:24px; border-radius:var(--r-s); margin-top:2px;
+  border:1px solid var(--gold-dim); color:var(--gold); font-family:var(--mono); font-size:11px;
+  display:flex; align-items:center; justify-content:center; background:var(--gold-faint);
+}
+.fact b{color:var(--paper); font-weight:600; letter-spacing:.04em}
+
+/* —— 對辯：取消大頭貼，只留標籤 —— */
+.debate{display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); margin-bottom:var(--gap)}
+.speech{
+  border:1px solid rgba(212,175,55,.22); border-radius:var(--r);
+  background:rgba(255,255,255,.035);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  padding:32px 34px; position:relative;
+  transition:box-shadow .5s ease, border-color .5s ease;
+}
+.speech:hover{border-color:rgba(212,175,55,.42); box-shadow:0 18px 46px rgba(0,0,0,.34)}
+.speech::before{content:''; position:absolute; left:0; top:0; width:2px; height:100%}
+.speech.reg::before{background:linear-gradient(180deg,var(--burgundy),rgba(128,0,32,0))}
+.speech.dev::before{background:linear-gradient(180deg,var(--steel),rgba(107,126,150,0))}
+/* 角色標籤 */
+.speech-role{
+  display:inline-block; font-family:var(--serif-en); font-size:12px; font-weight:600;
+  letter-spacing:.24em; text-transform:uppercase; margin-bottom:20px;
+  padding:5px 13px; border-radius:var(--r-s);
+}
+.speech.reg .speech-role{color:#E4A0B4; border:1px solid rgba(176,48,80,.42); background:rgba(128,0,32,.16)}
+.speech.dev .speech-role{color:#A8B8CC; border:1px solid rgba(107,126,150,.40); background:rgba(107,126,150,.12)}
+.speech-cn{
+  display:block; font-family:var(--sans); font-size:14px; font-weight:600; letter-spacing:.14em;
+  color:var(--paper); margin-top:12px;
+}
+.speech-q{
+  font-family:var(--sans); font-size:15.5px; line-height:1.92; color:var(--paper);
+  padding-top:20px; border-top:1px solid rgba(255,255,255,.08);
+}
+.speech-q b{color:var(--champagne); font-weight:700}
+.speech-cite{
+  margin-top:18px; padding-top:14px; border-top:1px dashed rgba(212,175,55,.16);
+  font-family:var(--sans); font-size:12.5px; color:var(--paper-2); letter-spacing:.03em; line-height:1.7;
+}
+
+/* —— 裁決 —— */
+.verdict{
+  border:1px solid rgba(212,175,55,.42); border-radius:var(--r);
+  background:rgba(255,255,255,.045);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  padding:38px 40px 32px;
+  transition:box-shadow .5s ease, border-color .5s ease;
+}
+.verdict:hover{border-color:rgba(212,175,55,.5); box-shadow:0 0 34px rgba(212,175,55,.10)}
+.v-label{
+  font-family:var(--serif-en); font-size:12px; font-weight:600; letter-spacing:.28em;
+  color:var(--gold); text-transform:uppercase; margin-bottom:18px;
+  display:flex; align-items:center; gap:14px;
+}
+.v-label::after{content:''; flex:1; height:1px; background:var(--gold-dim); opacity:.45}
+.q-text{
+  font-family:var(--serif-cn); font-size:18px; font-weight:600; line-height:1.92;
+  color:var(--champagne); letter-spacing:.045em; margin-bottom:32px;
+}
+.q-text .qb{color:var(--gold-lt); font-weight:700}
+
+/* —— 幽靈按鈕 —— */
+.opts{display:grid; gap:14px}
+.opt{
+  display:flex; gap:18px; align-items:flex-start; text-align:left; width:100%;
+  padding:19px 22px; border-radius:var(--r);
+  border:1px solid var(--gold-dim); background:transparent;
+  transition:background .55s ease, color .55s ease, border-color .55s ease, box-shadow .55s ease, transform .35s ease;
+  position:relative; overflow:hidden;
+}
+.opt:hover:not(.locked){
+  background:rgba(212,175,55,.16); border-color:var(--gold);
+  color:var(--pb-800); transform:translateX(4px);
+  box-shadow:0 0 26px rgba(212,175,55,.18);
+}
+.opt:hover:not(.locked) .key{color:var(--pb-800); border-color:rgba(10,17,40,.45); background:rgba(10,17,40,.12)}
+.opt:hover:not(.locked) .txt{color:var(--pb-800)}
+.opt .key{
+  flex:none; width:34px; height:34px; border-radius:var(--r-s);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--serif-en); font-size:13px; font-weight:700; letter-spacing:.06em;
+  color:var(--gold-lt); border:1px solid var(--gold-dim);
+  transition:background .55s ease, color .55s ease, border-color .55s ease;
+}
+.opt .txt{
+  flex:1; font-family:var(--sans); font-size:15.5px; line-height:1.78;
+  color:var(--paper); padding-top:3px; min-width:0; overflow-wrap:anywhere;
+  transition:color .55s ease;
+}
+.opt .mk{flex:none; opacity:0; font-family:var(--serif-en); font-size:19px; transition:.35s; padding-top:2px}
+.opt.locked{cursor:default}
+
+/* 正確 */
+.opt.right{
+  border-color:rgba(78,127,122,.75); background:rgba(46,79,79,.30);
+  box-shadow:0 0 30px rgba(46,79,79,.34); animation:rightGlow .7s ease-out;
+}
+.opt.right .key{color:var(--forest-lt); border-color:rgba(78,127,122,.75)}
+.opt.right .txt{color:var(--paper)}
+.opt.right .mk{opacity:1; color:var(--forest-lt)}
+@keyframes rightGlow{0%{box-shadow:0 0 0 rgba(46,79,79,0)}45%{box-shadow:0 0 44px rgba(46,79,79,.55)}100%{box-shadow:0 0 30px rgba(46,79,79,.34)}}
+
+/* 錯誤：僅按鈕本身，不整片泛紅 */
+.opt.wrong{
+  border-color:rgba(176,48,80,.72); background:rgba(128,0,32,.24);
+  animation:shake .55s cubic-bezier(.36,.07,.19,.97);
+}
+.opt.wrong .key{color:#D4738C; border-color:rgba(176,48,80,.72)}
+.opt.wrong .txt{color:var(--paper)}
+.opt.wrong .mk{opacity:1; color:#D4738C}
+@keyframes shake{
+  8%,92%{transform:translateX(-2px)} 18%,82%{transform:translateX(4px)}
+  28%,50%,72%{transform:translateX(-7px)} 40%,60%{transform:translateX(7px)}
+}
+.opt.dim{opacity:.38}
+
+/* —— 裁決回饋 —— */
+.feedback{margin-top:28px; display:none}
+.feedback.show{display:block; animation:riseIn .55s cubic-bezier(.22,.61,.36,1)}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* 駁回：OBJECTION OVERRULED */
+.overruled{
+  border:1px solid rgba(176,48,80,.44); border-radius:var(--r);
+  background:rgba(128,0,32,.14); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  padding:26px 30px;
+}
+.overruled-t{
+  font-family:var(--serif-en); font-size:19px; font-weight:700; letter-spacing:.24em;
+  color:#D4738C; text-transform:uppercase; margin-bottom:16px;
+  display:flex; align-items:center; gap:14px;
+}
+.overruled-t::after{content:''; flex:1; height:1px; background:rgba(176,48,80,.32)}
+.overruled-b{font-family:var(--sans); font-size:14.5px; line-height:1.9; color:var(--paper)}
+.overruled-b b{color:var(--champagne); font-weight:700}
+.overruled-why{
+  margin-top:16px; padding-top:16px; border-top:1px dashed rgba(176,48,80,.28);
+  font-family:var(--sans); font-size:13.5px; line-height:1.82; color:var(--paper-2);
+}
+.overruled-why b{color:var(--paper); font-weight:600}
+
+/* 法官點評 */
+.ruling{
+  position:relative; border:1px solid var(--gold); border-radius:var(--r);
+  background:linear-gradient(155deg, rgba(212,175,55,.15), rgba(10,17,40,.72));
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  padding:34px 36px; overflow:hidden;
+  box-shadow:0 0 40px rgba(212,175,55,.14), inset 0 1px 0 rgba(243,229,171,.24);
+}
+.ruling::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(700px 240px at 14% 0%, rgba(243,229,171,.11), transparent 64%);
+}
+.ruling-t{
+  font-family:var(--serif-cn); font-size:19px; font-weight:700; letter-spacing:.10em;
+  color:var(--champagne); line-height:1.6; margin-bottom:22px; position:relative;
+  padding-left:52px;
+}
+.ruling-t .gavel{
+  position:absolute; left:0; top:0; width:38px; height:38px;
+  border:1px solid var(--gold-dim); border-radius:var(--r-s);
+  background:var(--gold-faint); display:flex; align-items:center; justify-content:center;
+}
+.ruling-b{font-family:var(--sans); font-size:15px; line-height:1.95; color:var(--paper); position:relative}
+.ruling-b b{color:var(--champagne); font-weight:700}
+
+/* BoK 對應 */
+.bok-map{
+  margin-top:24px; padding-top:20px; border-top:1px solid rgba(212,175,55,.20);
+  display:flex; flex-wrap:wrap; gap:10px; position:relative;
+}
+.bok-item{
+  font-family:var(--mono); font-size:12px; letter-spacing:.06em; padding:7px 14px;
+  border-radius:var(--r-s); border:1px solid var(--gold-dim); color:var(--gold-lt);
+  background:var(--gold-faint);
+}
+.bok-item span{color:var(--paper-3); margin-left:7px; font-family:var(--serif-cn); letter-spacing:.04em}
+
+/* —— 動作列 —— */
+.actions{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:34px; flex-wrap:wrap}
+.ghost-btn{
+  font-family:var(--serif-en); font-size:12px; font-weight:600; letter-spacing:.22em;
+  text-transform:uppercase; padding:14px 30px; border-radius:var(--r);
+  border:1px solid var(--gold-dim); color:var(--gold-lt); background:transparent;
+  transition:background .55s ease, color .55s ease, border-color .55s ease, box-shadow .55s ease;
+}
+.ghost-btn:hover:not([disabled]){
+  background:var(--gold); color:var(--pb-800); border-color:var(--gold);
+  box-shadow:0 0 26px rgba(212,175,55,.30);
+}
+.ghost-btn[disabled]{opacity:.26; cursor:not-allowed}
+.ghost-btn.gold{background:rgba(212,175,55,.10)}
+
+/* 進度點 */
+.dots{display:flex; gap:9px; align-items:center}
+.dot{width:10px; height:10px; border-radius:50%; border:1px solid var(--gold-dim); background:transparent; transition:.35s}
+.dot.on{background:var(--gold); border-color:var(--gold); box-shadow:0 0 12px rgba(212,175,55,.6)}
+.dot.done{background:var(--forest-lt); border-color:var(--forest-lt)}
+.dot.wrong{background:var(--burgundy-lt); border-color:var(--burgundy-lt)}
+
+/* —— HUD —— */
+.hud{display:flex; justify-content:flex-end; gap:14px; z-index:4; margin:-8px 0 20px}
+.hud-card{
+  min-width:132px; padding:12px 18px; border-radius:var(--r);
+  border:1px solid var(--gold-dim); background:rgba(255,255,255,.045);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); text-align:center;
+}
+.hud-k{font-family:var(--serif-en); font-size:12px; font-weight:600; letter-spacing:.12em;
+  color:var(--paper-3); text-transform:uppercase; white-space:nowrap}
+.hud-v{font-family:var(--serif-en); font-size:22px; font-weight:700; color:var(--gold-lt);
+  font-variant-numeric:tabular-nums; line-height:1.4}
+.hud-v small{font-size:13px; color:var(--paper-3); font-weight:400}
+.hud-v.bump{animation:bump .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{0%{transform:scale(1)}32%{transform:scale(1.3);color:var(--forest-lt)}100%{transform:scale(1)}}
+
+/* —— 錯誤 vignette：畫面邊緣泛起勃根地紅光暈 —— */
+.vignette-wrong{
+  position:fixed; inset:0; z-index:5; pointer-events:none; opacity:0;
+  box-shadow:inset 0 0 130px 26px rgba(128,0,32,.62);
+}
+.vignette-wrong.flash{animation:vigFlash 1.9s ease-out}
+@keyframes vigFlash{
+  0%{opacity:0} 12%{opacity:1} 100%{opacity:0}
+}
+
+/* —— 通過：金色法槌 + 微光粒子 —— */
+.gavel-overlay{
+  position:fixed; inset:0; z-index:6; display:flex; align-items:center; justify-content:center;
+  pointer-events:none; opacity:0;
+}
+.gavel-overlay.play{animation:gavelShow 1.5s ease-out}
+@keyframes gavelShow{
+  0%{opacity:0} 14%{opacity:1} 72%{opacity:1} 100%{opacity:0}
+}
+.gavel-stage{position:relative; width:210px; height:210px; display:flex; align-items:flex-start; justify-content:center; padding-top:8px}
+.gavel-svg{width:132px; height:132px; filter:drop-shadow(0 0 26px rgba(212,175,55,.62))}
+.gavel-svg .handle{transform-origin:67px 24px; animation:swing 1.1s cubic-bezier(.45,.05,.55,.95)}
+@keyframes swing{
+  0%{transform:rotate(-38deg) translateY(-9px)}
+  34%{transform:rotate(6deg) translateY(3px)}
+  50%{transform:rotate(-11deg)}
+  70%{transform:rotate(2deg)}
+  100%{transform:rotate(0deg)}
+}
+.gavel-halo{
+  position:absolute; width:190px; height:190px; border-radius:50%;
+  border:1px solid rgba(212,175,55,.42); animation:haloOut 1.5s ease-out;
+}
+@keyframes haloOut{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.65);opacity:0}}
+.spark-layer{position:absolute; inset:0; width:300px; height:300px; left:-45px; top:-45px}
+.spark{position:absolute; width:4px; height:4px; border-radius:50%; background:var(--gold-lt);
+  box-shadow:0 0 8px 2px rgba(243,229,171,.75); opacity:0}
+
+/* —— 結案 —— */
+.closing{
+  text-align:center; padding:70px 40px; border:1px solid var(--gold-dim); border-radius:var(--r);
+  background:rgba(255,255,255,.03); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+}
+.closing h2{
+  font-family:var(--serif-cn); font-size:27px; font-weight:700; letter-spacing:.18em;
+  color:var(--champagne); margin-bottom:14px;
+}
+.closing .rule{width:110px; height:1px; background:var(--gold-dim); margin:0 auto 30px}
+.closing .score-big{
+  font-family:var(--serif-en); font-size:62px; font-weight:700; color:var(--gold-lt);
+  font-variant-numeric:tabular-nums; line-height:1.1; letter-spacing:.02em;
+}
+.closing .score-lbl{
+  font-family:var(--serif-en); font-size:12px; font-weight:600; letter-spacing:.24em;
+  color:var(--paper-3); text-transform:uppercase; margin:12px 0 30px;
+}
+.closing p{font-family:var(--sans); font-size:15px; line-height:1.92; color:var(--paper-2); max-width:640px; margin:0 auto 14px}
+.closing .acts{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:32px}
+
+/* —— 版面 —— */
+.stage{position:relative; z-index:2; max-width:1240px; margin:0 auto; padding:0 20px 100px}
+.wrap{min-height:calc(100vh - 120px); display:flex; flex-direction:column}
+.wrap > .step{flex:1}
+
+/* —— 響應式 —— */
+@media (max-width:980px){
+  .debate{grid-template-columns:1fr; gap:24px}
+  .docket{padding:30px 26px}
+  .verdict{padding:30px 26px 26px}
+  .speech{padding:26px 24px}
+}
+@media (max-width:640px){
+  .crown{padding:0 14px}
+  .crown-line{gap:10px; padding:14px 0 12px}
+  .crown-badge{font-size:9.5px; letter-spacing:.26em}
+  /* 手機版：返回按鈕靠左顯示，金線讓位 */
+  .back-btn{display:inline-flex; font-size:12.5px; padding:8px 12px; order:-2}
+  .crown-line::before{order:-1; flex:0 1 60px}
+  .crown-line::after{flex:1 1 auto}
+  .hud{margin:-6px 0 16px; justify-content:flex-end}
+  .hud-card{flex:1; min-width:0; padding:8px 10px}
+  .hud-v{font-size:19px}
+  .stage{padding:0 14px 70px}
+  .docket{padding:24px 19px; margin-bottom:26px}
+  .docket-title{font-size:20px; letter-spacing:.07em}
+  .docket-title .en{font-size:11.5px}
+  .docket-body{font-size:14px; line-height:1.95}
+  .speech{padding:22px 18px}
+  .speech-q{font-size:14.5px; line-height:1.95}
+  .verdict{padding:24px 19px 22px}
+  .q-text{font-size:15.5px; line-height:1.85; margin-bottom:24px}
+  .opt{padding:15px 16px; gap:13px; align-items:flex-start}
+  .opt .txt{font-size:15px; line-height:1.75}
+  .opt .key{width:30px; height:30px; font-size:13px}
+  .ruling{padding:26px 20px}
+  .ruling-t{font-size:17px; padding-left:46px; line-height:1.55}
+  .ruling-b{font-size:14.5px; line-height:1.9}
+  .overruled{padding:20px 18px}
+  .overruled-t{font-size:16px; letter-spacing:.16em}
+  .overruled-b{font-size:14px; line-height:1.85}
+  .overruled-why{font-size:13.5px; line-height:1.78}
+  .docket-tag{font-size:12px; letter-spacing:.18em}
+  .docket-title .en{font-size:12px; letter-spacing:.18em}
+  .speech-role{font-size:11.5px; letter-spacing:.18em}
+  .speech-cn{font-size:13.5px; letter-spacing:.12em}
+  .speech-cite{font-size:12px; line-height:1.65}
+  .fact{font-size:13.5px; line-height:1.72}
+  .v-label{font-size:11.5px; letter-spacing:.2em}
+  .hud-k{font-size:11px; letter-spacing:.08em}
+  .bok-item{font-size:11px; padding:6px 11px}
+  .closing .score-lbl{font-size:11px; letter-spacing:.2em}
+  .actions{flex-direction:column-reverse; align-items:stretch; gap:12px}
+  .ghost-btn{width:100%; text-align:center}
+  .closing{padding:48px 22px}
+  .closing h2{font-size:21px}
+}
+/* —— 404 救援頁（平台閘門誤導或連結失效時的落點）—— */
+.rescue{display:none; text-align:center; padding:90px 24px; max-width:620px; margin:0 auto}
+.rescue.show{display:block}
+.rescue .rz{font-family:var(--serif-en); font-size:46px; font-weight:700; color:var(--gold);
+  letter-spacing:.1em; line-height:1.2; margin-bottom:14px}
+.rescue .rt{font-family:var(--serif-cn); font-size:19px; font-weight:700; color:var(--champagne);
+  letter-spacing:.1em; margin-bottom:16px}
+.rescue .rd{font-family:var(--sans); font-size:14.5px; line-height:1.95; color:var(--paper-2); margin-bottom:30px}
+.rescue .rl{display:flex; flex-direction:column; gap:12px; align-items:stretch}
+.rescue .rl a{display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:16px 20px; border:1px solid var(--gold-dim); border-radius:var(--r);
+  background:rgba(255,255,255,.035); text-decoration:none;
+  transition:background .45s ease, border-color .45s ease, transform .3s ease}
+.rescue .rl a:hover{background:rgba(212,175,55,.14); border-color:var(--gold); transform:translateX(4px)}
+.rescue .rl .lb{font-family:var(--serif-cn); font-size:15px; color:var(--paper)}
+.rescue .rl .lk{font-family:var(--serif-en); font-size:11px; letter-spacing:.2em; color:var(--gold)}
+.rescue .rn{margin-top:28px; padding-top:20px; border-top:1px dashed rgba(212,175,55,.2);
+  font-family:var(--sans); font-size:12.5px; line-height:1.8; color:var(--paper-3)}
+.rescue .rn code{font-family:var(--mono); font-size:11.5px; color:var(--gold-lt);
+  background:rgba(212,175,55,.10); padding:2px 7px; border-radius:3px;
+  word-break:break-all; display:inline-block; margin-top:6px}
+
+/* —— 觸控友善：最小 44×44px 觸控區（Apple HIG / WCAG 2.5.5）—— */
+.opt{min-height:48px}
+.ghost-btn{min-height:44px; display:inline-flex; align-items:center; justify-content:center}
+.back-btn{min-height:44px}
+.dot{pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; transition-duration:.01ms !important}
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FEATURES-HEAD START -->
+<link rel="stylesheet" href="features.css?sharecode=GKWM77F4DJ">
+
+<!-- FEATURES-HEAD END -->
+  <link rel="stylesheet" href="app-shell.css?sharecode=GKWM77F4DJ&v=20261202a">
+</head>
+<body>
+
+<!-- 背景層：暗金粉塵 -->
+<div class="bg-layer"><video class="court-video" autoplay muted loop playsinline preload="auto" poster="assets/loop-court.jpg?sharecode=GKWM77F4DJ&amp;wm=1"><source src="assets/loop-court.mp4?sharecode=GKWM77F4DJ" type="video/mp4"></video><div class="court-vmask"></div><canvas class="bg-dust" id="dustCanvas"></canvas></div>
+<div class="bg-vign"></div>
+<div class="vignette-wrong" id="vigWrong"></div>
+
+<!-- 通過：金色法槌 + 微光粒子 -->
+<div class="gavel-overlay" id="gavelOverlay">
+  <div class="gavel-stage">
+    <div class="gavel-halo"></div>
+    <canvas class="spark-layer" id="sparkCanvas" width="300" height="300"></canvas>
+    <svg class="gavel-svg" viewBox="0 0 100 100" fill="none" stroke="#F3E5AB" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 敲擊板 -->
+      <path d="M18 84 H60" stroke-width="3.2" opacity=".72"/>
+      <!-- 握柄 -->
+      <path d="M40 74 L74 40" stroke-width="3.6"/>
+      <!-- 槌頭主體（圓柱） -->
+      <g class="handle">
+        <rect x="49" y="13" width="36" height="23" rx="5"
+              transform="rotate(45 67 24.5)" stroke-width="3.6" fill="rgba(243,229,171,.13)"/>
+        <!-- 槌頭兩端加寬（圓柱端面） -->
+        <path d="M54 8 L63.5 17.5" stroke-width="3.6"/>
+        <path d="M70.5 24 L80 33.5" stroke-width="3.6"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- 頂部：極細金線 + IN SESSION -->
+<header class="crown">
+  <div class="crown-line">
+    <a class="back-btn" id="backBtn" href="index.html?sharecode=GKWM77F4DJ" title="返回備考系統">
+      <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4 L6 10 L12 16"/>
+      </svg>
+      <span>返回</span>
+    </a>
+    <span class="crown-badge"><i>IN</i> SESSION</span>
+  </div>
+  <div class="hud">
+    <div class="hud-card">
+      <div class="hud-k">Case Progress</div>
+      <div class="hud-v"><span id="hudCase">1</span><small>/<span id="hudTotal">3</span></small></div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-k">Compliance Score</div>
+      <div class="hud-v" id="hudScore">0</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="courtRoot"></main>
+
+<!-- 靜態索引內容：不執行 JavaScript 的搜尋引擎爬蟲（百度、部分 AI 搜尋）可直接讀取 -->
+<noscript>
+<div style="max-width:900px;margin:0 auto;padding:0 20px 80px;font-family:var(--sans);color:var(--paper);line-height:1.85;font-size:15px">
+  <h1 style="font-family:var(--serif-cn);font-size:28px;font-weight:700;color:var(--champagne);letter-spacing:.06em;margin:0 0 14px">AIGP 模擬法庭｜2026 BoK v2.1 實戰演練</h1>
+  <p style="margin:0 0 26px;color:var(--paper-2)">依據 EU AI Act 與陳秋谷律師實務框架的互動學習模組。十個貼近實務的案例，每個案例提供裁決選項、即時回饋、法官點評與對應的 BoK v2.1 能力指標。Designed &amp; Developed by 朱貞佑 Chen Yu Chu PMP, ACP。</p>
+
+  <h2 style="font-family:var(--serif-cn);font-size:20px;font-weight:700;color:var(--champagne);letter-spacing:.06em;margin:28px 0 12px">案例 01｜面向兒童的 AI 陪伴聊天機器人</h2>
+  <p style="margin:0 0 12px;color:var(--paper-2)">某跨國公司開發了一款面向兒童的 AI 陪伴聊天機器人，內建情感分析功能。該產品在歐洲上線，註冊時僅要求用戶自行填寫出生日期，未進行任何年齡驗證。一名 12 歲用戶長期使用後，因 AI 未能識別其自傷傾向而發生悲劇。監管機構介入調查。</p>
+  <p style="margin:0 0 12px;color:var(--paper-2)"><b style="color:var(--paper)">開發者（被告）：</b>我們在隱私政策中已聲明產品不適合 13 歲以下兒童，是用戶自己謊報年齡，責任不在我們。</p>
+  <p style="margin:0 0 12px;color:var(--paper-2)"><b style="color:var(--paper)">監管機構（原告）：</b>該系統涉及未成年人保護與情感交互，屬於高風險應用。僅依賴「自我聲明」的年齡驗證機制完全失效，違反了歐盟《未成年人在線保護指南》與 GDPR 的透明性與合法基礎要求。</p>
+  <p style="margin:0 0 24px;color:var(--paper-2)"><b style="color:var(--paper)">裁決問題：</b>作為合規官，根據 2026 BoK v2.1 的系統治理視角，以下哪一項是該公司最核心的合規缺失？<br>
+  <b style="color:var(--paper)">正確答案：B — 僅依賴自我聲明年齡，未實施與風險相適應的「年齡保障機制（Age Assurance）」。</b><br>
+  理由：2026 BoK v2.1 將治理焦點從「模型」轉向「系統」。年齡保障機制必須與產品風險場景相適應，僅依賴自我聲明是監管處罰的高頻雷區。此外，EU AI Act 要求對高風險系統實施 Fundamental Rights Impact Assessment (FRIA)，本案中兒童情感交互的風險未被評估，構成雙重違規。<br>
+  對應能力指標：II.C / IV.C / I.C</p>
+
+  <h2 style="font-family:var(--serif-cn);font-size:20px;font-weight:700;color:var(--champagne);letter-spacing:.06em;margin:28px 0 12px">案例 02｜Agentic AI 自主交易代理的責任歸屬</h2>
+  <p style="margin:0 0 12px;color:var(--paper-2)">一家金融機構導入自主交易代理（Agentic AI），可自主決定交易標的、時機與規模後執行交易。系統在劇烈波動期間自動平倉造成重大損失，監管機構與受害投資人同時提起調查。</p>
+  <p style="margin:0 0 24px;color:var(--paper-2)"><b style="color:var(--paper)">裁決問題：</b>在此案中，Provider 與 Deployer 的責任應如何歸屬？<br>
+  <b style="color:var(--paper)">正確答案：B — 雙方義務各自成立，Provider 負責模型側，Deployer 負責部署側，不能相互免除。</b><br>
+  對應能力指標：II.C / IV.A / IV.C / III.A</p>
+
+  <h2 style="font-family:var(--serif-cn);font-size:20px;font-weight:700;color:var(--champagne);letter-spacing:.06em;margin:28px 0 12px">案例 03｜醫療 AI 診斷輔助的部署後監控失準</h2>
+  <p style="margin:0 0 12px;color:var(--paper-2)">某醫療影像 AI 診斷輔助系統於核准後部署於數百家醫院。上線初期效能良好，但隨族群變化與儀器更新，診斷偏差持續升高，醫院在六個月內未進行任何上市後監控或事件通報。</p>
+  <p style="margin:0 0 24px;color:var(--paper-2)"><b style="color:var(--paper)">裁決問題：</b>下列何者為本案最核心的合規缺失？<br>
+  <b style="color:var(--paper)">正確答案：B — 部署後未持續監控、未建立事件通報與回饋機制，構成持續治理義務的違反。</b><br>
+  對應能力指標：III.C / IV.C / IV.B</p>
+
+  <h2 style="font-family:var(--serif-cn);font-size:20px;font-weight:700;color:var(--champagne);letter-spacing:.06em;margin:28px 0 12px">互動機制</h2>
+  <p style="margin:0 0 12px;color:var(--paper-2)">選錯：按鈕標紅並震動，畫面邊緣泛起一圈勃根地紅光暈，彈出 OBJECTION OVERRULED，並說明所選答案偏離核心爭點之處，同時標示正確答案。</p>
+  <p style="margin:0 0 12px;color:var(--paper-2)">選對：按鈕標綠，畫面中心落下金色法槌並散落金色微光粒子，彈出半透明「法官點評」卡，附 BoK v2.1 能力指標對應徽章，合規積分 +100。</p>
+  <p style="margin:0 0 24px;color:var(--paper-2)">十個案例跑完後給出結案陳詞與最終合規積分。</p>
+
+  <div style="border-top:1px solid rgba(212,175,55,.2);padding-top:20px;margin-top:30px;font-size:13px;color:var(--paper-3)">
+    <p style="margin:0 0 8px">本模組非 IAPP 官方教材，與 IAPP 及陳秋谷律師均無任何關聯或背書。最終依據以官方英文原文為準，測驗僅有英文版本。</p>
+    <p style="margin:0">Designed &amp; Developed by 朱貞佑 Chen Yu Chu PMP, ACP　·　Copyright © 2026</p>
+  </div>
+</div>
+</noscript>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FEATURES-BODY START -->
+
+
+
+
+<!-- FEATURES-BODY END -->
+<script src="app-shell.js?sharecode=GKWM77F4DJ&v=20261202a"></script>
+</body>
+</html>

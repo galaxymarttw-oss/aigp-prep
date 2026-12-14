@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>總流程圖｜13 指標 IPO</title>
+<style>
+:root{
+  --paper:#faf7f0;--ink:#2b2b28;--ink2:#6f6a60;--line:#e4dccd;
+  --seal:#9E2B22;--seal-soft:#f4e7e4;--card:#fffdf8;--gold:#a8894f;
+  --green:#0F6E56;--green-bg:#E1F5EE;--blue:#185FA5;--blue-bg:#E6F1FB;
+  --amber:#854F0B;--amber-bg:#FAEEDA;--red:#A32D2D;--red-bg:#FCEBEB;
+  --serif:"Songti TC","Noto Serif TC","Source Han Serif TC",Georgia,serif;
+  --sans:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.72;
+  -webkit-text-size-adjust:100%;font-size:14px}
+.wrap{max-width:960px;margin:0 auto;padding:26px 16px 80px}
+a{color:var(--seal)}
+.back{display:inline-block;font-size:12.5px;text-decoration:none;border:1px solid var(--line);
+  border-radius:20px;padding:5px 14px;background:var(--card);margin-bottom:16px}
+.back:hover{border-color:var(--seal);color:var(--seal)}
+
+/* header */
+header{text-align:center;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+h1{font-family:var(--serif);font-size:26px;letter-spacing:.04em;margin:0 0 6px;font-weight:700;color:var(--seal)}
+.sub{color:var(--ink2);font-size:13px;margin:0}
+.srcnote{background:#f4efe6;border:1px dashed var(--gold);border-radius:8px;
+  padding:9px 14px;margin:14px 0 6px;font-size:12px;color:var(--ink2);text-align:left}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 24px}
+.lg{font-size:11.5px;border-radius:14px;padding:3px 11px;border:1px solid var(--line);background:var(--card)}
+.lg.ok{color:var(--green);background:var(--green-bg);border-color:#9FE1CB}
+.lg.add{color:var(--amber);background:var(--amber-bg);border-color:#EF9F27}
+.lg.fix{color:var(--blue);background:var(--blue-bg);border-color:#85B7EB}
+
+/* domain + part */
+.part{margin:34px 0 10px}
+.part h2{font-family:var(--serif);font-size:20px;letter-spacing:.03em;margin:0 0 2px;
+  padding-left:12px;border-left:5px solid var(--seal);font-weight:700}
+.part .pdesc{color:var(--ink2);font-size:12.5px;margin:4px 0 14px;padding-left:17px}
+.domain{font-family:var(--serif);font-size:17px;margin:22px 0 10px;font-weight:700;
+  color:var(--seal)}
+.domain small{font-family:var(--sans);font-size:11.5px;color:var(--ink2);font-weight:400;margin-left:8px}
+
+/* IPO card */
+.ipos{display:grid;grid-template-columns:1fr;gap:12px}
+.ipo{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.ipo .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ipo .code{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--seal);
+  background:var(--seal-soft);border-radius:6px;padding:2px 9px}
+.ipo .name{font-weight:600;font-size:14.5px}
+.badge{font-size:11px;border-radius:12px;padding:2px 9px;font-weight:600}
+.badge.ok{color:var(--green);background:var(--green-bg)}
+.badge.add{color:var(--amber);background:var(--amber-bg)}
+.badge.fix{color:var(--blue);background:var(--blue-bg)}
+.ipo .en{color:var(--ink2);font-size:11.5px;margin-left:auto}
+.ipo .row{display:flex;gap:10px;margin:5px 0;font-size:13px;line-height:1.7}
+.ipo .row .k{flex:0 0 96px;font-weight:700;font-size:12.5px;color:var(--gold)}
+.ipo .row .v{flex:1}
+.ipo .row.proc .k{color:var(--seal)}
+.ipo .tools{font-family:var(--serif);color:var(--ink);font-weight:600}
+.ipo .note{font-size:11.5px;color:var(--ink2);background:#faf6ec;border-left:3px solid var(--gold);
+  padding:6px 10px;border-radius:0 6px 6px 0;margin-top:8px}
+.hl{color:var(--seal);font-weight:600}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:620px}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f6ecd6;font-weight:700;color:var(--ink);position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#fdfaf3}
+td.code{font-family:var(--serif);font-weight:700;color:var(--seal);white-space:nowrap}
+td.tools{font-family:var(--serif);font-weight:600;line-height:1.9}
+td .m{color:var(--ink2);font-size:11.5px;font-weight:400}
+.tag{display:inline-block;font-size:10.5px;border-radius:10px;padding:1px 8px;margin:2px 4px 2px 0;white-space:nowrap}
+.tag.def{color:var(--green);background:var(--green-bg)}
+.tag.cls{color:var(--blue);background:var(--blue-bg)}
+.tag.pri{color:var(--amber);background:var(--amber-bg)}
+.tag.eva{color:var(--red);background:var(--red-bg)}
+
+/* takeaway */
+.take{background:#fbf3e0;border:2px solid var(--gold);border-radius:10px;
+  padding:14px 18px;margin:20px 0;font-size:13px;line-height:1.8}
+.take b{color:var(--seal)}
+.take ul{margin:8px 0 0;padding-left:20px}
+.take li{margin:4px 0}
+
+footer{text-align:center;color:var(--ink2);font-size:11px;margin-top:40px;
+  border-top:1px solid var(--line);padding-top:14px;line-height:1.9}
+
+@media(max-width:600px){
+  h1{font-size:21px}
+  .ipo .row{flex-direction:column;gap:1px}
+  .ipo .row .k{flex:none}
+  .ipo .en{margin-left:0;width:100%}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .back{display:none}
+  .ipo,table,.tblwrap{box-shadow:none;break-inside:avoid}
+  .part,.domain{break-after:avoid}
+}
+
+/* 一圖總覽：中英切換 + 點擊放大 */
+.overview{margin:18px 0 8px;padding:16px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.ov-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ov-title{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--seal)}
+.ov-title small{display:block;font-family:var(--sans);font-size:11.5px;font-weight:400;color:var(--ink2);margin-top:2px}
+.ov-tabs{display:flex;gap:6px}
+.ov-tab{font-size:12px;padding:5px 15px;border:1px solid var(--line);border-radius:18px;
+  background:#fff;color:var(--ink2);cursor:pointer;transition:.15s}
+.ov-tab:hover{border-color:var(--seal);color:var(--seal)}
+.ov-tab.on{background:var(--seal);border-color:var(--seal);color:#fff}
+.ov-stage{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.ov-stage img{display:block;width:100%;height:auto;cursor:zoom-in}
+.ov-cap{font-size:11px;color:var(--ink2);margin-top:8px;text-align:center}
+.ov-lb{position:fixed;inset:0;background:rgba(20,20,18,.9);z-index:9999;display:none;
+  align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.ov-lb.on{display:flex}
+.ov-lb img{max-width:100%;max-height:96vh;box-shadow:0 8px 40px rgba(0,0,0,.6)}
+.ov-lb .ov-close{position:absolute;top:14px;right:20px;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+@media(max-width:600px){.ov-head{flex-direction:column;align-items:flex-start}}
+
+/* 頁首影片 */
+.hero-video{margin:16px 0 4px;border-radius:12px;overflow:hidden;background:#111;
+  box-shadow:0 4px 22px rgba(0,0,0,.16);position:relative}
+.hero-video video{display:block;width:100%;height:auto;background:#111}
+.hv-note{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;
+  background:#1b1b19;color:#cfc9bd;font-size:11.5px;letter-spacing:.02em}
+.hv-note b{color:#e8dcc0;font-weight:600}
+@media(max-width:600px){.hv-note{font-size:10.5px}}
+
+/* 武俠版五景：場景對照 */
+.wx-map{margin:14px 0 2px;border-top:1px solid var(--line)}
+.wx-row{display:flex;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.75}
+.wx-row:last-child{border-bottom:0}
+.wx-p{flex:none;width:78px;font-family:var(--serif);font-weight:700;color:var(--seal)}
+.wx-s{flex:none;width:172px;color:var(--ink)}
+.wx-d{color:var(--ink2)}
+@media(max-width:600px){
+  .wx-row{flex-wrap:wrap;gap:2px}
+  .wx-p{width:100%}
+  .wx-s{width:100%}
+}
+
+/* 七大測試影片 + 心法解說 */
+.hv-note b{color:#e8dcc0}
+.gates-lore{margin:18px 0 6px;padding:18px 22px;border:1px solid rgba(201,169,97,.35);
+  border-radius:12px;background:linear-gradient(180deg,#16212b,#111a22);color:#d8e0e1;line-height:1.75}
+.gl-h{font-size:18px;color:#e4c67a;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+.gl-lead{font-size:13.5px;color:#c9d2d3;margin:0 0 14px}
+.gl-group{margin:12px 0}
+.gl-gt{font-size:14px;color:#b9924a;font-weight:600;margin-bottom:6px}
+.gl-list{margin:0;padding-left:24px}
+.gl-list li{font-size:13px;margin:4px 0}
+.gl-list li b{color:#e8dcc0;font-weight:600}
+.gl-core{margin-top:14px;padding:10px 14px;border-left:3px solid #c9a961;
+  background:rgba(201,169,97,.08);font-size:13px;color:#f0e4c4}
+@media(max-width:600px){.gl-h{font-size:15.5px}.gl-list li,.gl-lead{font-size:12.5px}.gates-lore{padding:14px 16px}}
+
+/* 武俠版英文全域導覽：可收合 */
+.wv-film{margin:10px 0 14px;border:1px solid rgba(201,169,97,.35);border-radius:10px;overflow:hidden;background:#111a22}
+.wv-film>summary{list-style:none;cursor:pointer;padding:10px 14px;color:#e4c67a;font-size:13.5px;font-weight:600;letter-spacing:.02em;background:linear-gradient(180deg,#1a2731,#121c24)}
+.wv-film>summary::-webkit-details-marker{display:none}
+.wv-film>summary::after{content:'▾';float:right;color:#c9a961}
+.wv-film[open]>summary::after{content:'▴'}
+.wv-film>summary:hover{background:#1e2d38}
+.wv-stage{background:#000}
+.wv-stage video{display:block;width:100%;height:auto}
+.wv-cap{padding:7px 12px;background:#1b1b19;color:#cfc9bd;font-size:11.5px;line-height:1.6}
+@media(max-width:600px){.wv-film>summary{font-size:12px;padding:9px 11px}.wv-cap{font-size:10.5px}}
+
+/* 七大異象 + 生命周期里程碑（可收合） */
+.lore-fold{margin:16px 0 8px;border:1px solid rgba(201,169,97,.35);border-radius:12px;overflow:hidden;background:#111a22}
+.lore-fold>summary{list-style:none;cursor:pointer;padding:12px 18px;color:#e4c67a;font-size:14.5px;font-weight:600;background:linear-gradient(180deg,#1a2731,#121c24)}
+.lore-fold>summary::-webkit-details-marker{display:none}
+.lore-fold>summary::after{content:'▾';float:right;color:#c9a961}
+.lore-fold[open]>summary::after{content:'▴'}
+.lore-fold>summary:hover{background:#1e2d38}
+.lore-body{padding:16px 18px;color:#d8e0e1;line-height:1.75}
+.lore-body img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #3b4a50;margin-bottom:14px}
+.lore-lead{font-size:13px;color:#c9d2d3;margin:0 0 12px}
+.lore-hero{font-size:13.5px;color:#e8dcc0;margin:0 0 8px}
+.lore-hero b{color:#e4c67a}
+.ano-list{margin:0;padding-left:22px}
+.ano-list li{font-size:13px;margin:7px 0;padding-left:2px}
+.ano-list li b{color:#e4c67a}
+.ano-list li i{font-style:normal;color:#9fb0b5;font-size:12px}
+.lore-core{margin-top:14px;padding:10px 14px;border-left:3px solid #c9a961;background:rgba(201,169,97,.08);font-size:13px;color:#f0e4c4}
+.lore-video{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #3b4a50;background:#000}
+.lore-note{font-size:11.5px;color:#9fb0b5;text-align:center;margin-top:8px}
+@media(max-width:600px){.lore-fold>summary{font-size:12.5px;padding:10px 13px}.lore-body{padding:12px 13px}.lore-lead,.lore-hero,.ano-list li,.lore-core{font-size:12px}}
+</style>
+  <link rel="stylesheet" href="app-shell.css?sharecode=GKWM77F4DJ&v=20261209b">
+</head>
+<body>
+<div class="wrap">
+
+<a class="back" href="index.html?sharecode=GKWM77F4DJ">← 返回 AIGP 備考站</a>
+
+<header>
+  <h1>總流程圖</h1>
+  <p class="sub">13 項能力指標 × 四域色帶 × Input → Tool → Output</p>
+</header>
+
+<!-- ============ 頁首影片 ============ -->
+<div class="hero-video">
+  <video id="heroVid" poster="assets/seven-gates-testing-poster.jpg?sharecode=GKWM77F4DJ"
+         muted loop playsinline preload="metadata" controls
+         aria-label="AI 開發七大測試影片">
+    <source src="assets/seven-gates-testing.mp4?sharecode=GKWM77F4DJ" type="video/mp4">
+    你的瀏覽器不支援影片播放。
+  </video>
+  <div class="hv-note">
+    <span><b>10 秒動畫</b>　AI 開發七大測試（Unit → Integration → Validation → Performance → Security → Bias → Interpretability）</span>
+    <span>七道生死門 · 傳統基本功 ＋ AI 專屬心法</span>
+  </div>
+</div>
+
+
+<div class="gates-lore">
+  <div class="gl-h">🗡️ 郭靖教你搞懂 AI 治理的「七道生死門」</div>
+  <p class="gl-lead">練武功就像開發 AI，光有基本功可不夠！郭靖的宗師之路，完美對應了 AIGP 的七大測試：</p>
+  <div class="gl-group">
+    <div class="gl-gt">🏯 基礎武功（傳統軟體測試）</div>
+    <ol class="gl-list">
+      <li><b>單元測試 ＝ 扎馬步</b>，一招一式不能錯。</li>
+      <li><b>整合測試 ＝ 降龍十八掌</b>，招式串聯不能卡。</li>
+      <li><b>驗證測試 ＝ 出江湖實戰</b>，打不打得贏？</li>
+    </ol>
+  </div>
+  <div class="gl-group">
+    <div class="gl-gt">🛡️ 高階心法（AI 特有測試）</div>
+    <ol class="gl-list" start="4">
+      <li><b>效能測試 ＝ 大漠射雙鵰</b>，運算快狠準。</li>
+      <li><b>安全測試 ＝ 抗歐陽鋒毒</b>，擋惡意攻擊。</li>
+      <li><b>偏見測試 ＝ 俠之大者</b>，心中天秤為天下蒼生（防歧視）。</li>
+      <li><b>可解釋性 ＝ 傳授心法</b>，把「為什麼」講清楚。</li>
+    </ol>
+  </div>
+  <div class="gl-core">💡 <b>核心心法：</b>基礎武功（1–3）＋ AI 專屬心法（4–7），才能防範上線後的災難性失敗！</div>
+</div>
+
+<!-- ============ 七大異象 + 生命周期里程碑 ============ -->
+<details class="lore-fold">
+  <summary>🎬 Lifecycle Architecture &amp; Key Milestone（生命周期架構與關鍵里程碑）</summary>
+  <div class="lore-body">
+    <video class="lore-video" poster="assets/lifecycle-architecture-poster.jpg?sharecode=GKWM77F4DJ" muted loop playsinline preload="none" controls aria-label="Lifecycle Architecture and key milestone">
+      <source src="assets/lifecycle-architecture.mp4?sharecode=GKWM77F4DJ" type="video/mp4">
+      你的瀏覽器不支援影片播放。
+    </video>
+    <div class="lore-note">10 秒動畫　·　郭靖持卷軸走過生命周期橋樑，逐一解構 AI 系統架構與關鍵里程碑　·　Copyright @Chen Yu, Chu</div>
+  </div>
+</details>
+
+<!-- ============ 一圖總覽 ============ -->
+<div class="overview">
+  <div class="ov-head">
+    <div class="ov-title">一圖總覽：13 指標 IPO 全流程
+      <small>點圖放大；可切換繁體／簡體／English 對照（與 BoK v2.1 對齊）</small>
+    </div>
+    <div class="ov-tabs">
+      <button class="ov-tab on" data-lang="zh">繁體版</button>
+      <button class="ov-tab" data-lang="cn">简体版</button>
+      <button class="ov-tab" data-lang="en">English</button>
+    </div>
+  </div>
+  <div class="ov-stage" id="ovStage">
+    <img id="ovImg" data-zoom src="assets/ipo-flowchart-zh.png?sharecode=GKWM77F4DJ"
+         alt="AIGP 13 項核心能力 IPO 總流程圖（中文版）">
+  </div>
+  <div class="ov-cap" id="ovCap">繁體版　·　13 指標 × 四域色帶 × Input → Tool → Output</div>
+</div>
+<div class="ov-lb" id="ovLb"><span class="ov-close">✕</span><img id="ovLbImg" src="" alt="總流程圖放大"></div>
+
+<!-- ============ 武俠版五景 ============ -->
+<div class="overview">
+  <div class="ov-head">
+    <div class="ov-title">武俠版總覽：BoK 五景 × IPO（The Wuxia IPO Path）
+      <small>每卷都是 Input → Tool → Output；點圖放大</small>
+    </div>
+  </div>
+  <details class="wv-film">
+    <summary>🎬 展開／收合英文全域導覽（11 秒）· Domain I → IV → 考試重點</summary>
+    <div class="wv-stage">
+      <video id="wuxiaVid" poster="assets/wuxia-ipo-overview-en-poster.jpg?sharecode=GKWM77F4DJ"
+             muted loop playsinline preload="none" controls
+             aria-label="AIGP 英文全域導覽影片">
+        <source src="assets/wuxia-ipo-overview-en.mp4?sharecode=GKWM77F4DJ" type="video/mp4">
+        你的瀏覽器不支援影片播放。
+      </video>
+    </div>
+    <div class="wv-cap">Domain I 基礎與門規 → Domain II 法規與盟約 → Domain III 七大測試 → Domain IV 部署與代理 → 考試重點：Data Drift vs. Model Drift</div>
+  </details>
+  <div class="ov-stage">
+    <img data-zoom src="assets/bok-wuxia-ipo.jpg?sharecode=GKWM77F4DJ"
+         alt="AI Governance BoK: The Wuxia IPO Path 武俠版五景 IPO 總覽">
+  </div>
+  <div class="ov-cap">Panel 1–4 對應 Domain I–IV；Panel 5 為貫穿全生命週期的治理層　·　每卷皆 Input → Tool → Output</div>
+
+  <div class="wx-map">
+    <div class="wx-row"><div class="wx-p">Panel 1</div>
+      <div class="wx-s">靜坐玉床觀心</div>
+      <div class="wx-d"><b>Foundations｜Domain I</b>　Input：AI System, Data　·　Tool：RACI Matrix、5V Analysis　·　Output：Governance Scope, Roles</div></div>
+    <div class="wx-row"><div class="wx-p">Panel 2</div>
+      <div class="wx-s">符門與正義之秤</div>
+      <div class="wx-d"><b>Legal &amp; Frameworks｜Domain II</b>　Input：Supplier List, Policies　·　Tool：PIA／DPIA、NIST AI RMF、ISO 42001　·　Output：Compliance Policy, Contracts</div></div>
+    <div class="wx-row"><div class="wx-p">Panel 3</div>
+      <div class="wx-s">力戰機關惡獸</div>
+      <div class="wx-d"><b>AI Development｜Domain III</b>　Input：Training Data, Test Data　·　Tool：Cross-validation、Red Teaming、HSM　·　Output：Test Reports, Safe Model</div></div>
+    <div class="wx-row"><div class="wx-p">Panel 4</div>
+      <div class="wx-s">天眼八卦俯視人間</div>
+      <div class="wx-d"><b>Deployment &amp; Use｜Domain IV</b>　Input：Test Reports, High-risk System　·　Tool：Conformity Assessment、FRIA、Human Oversight　·　Output：Launch Approval, Monitoring Plan</div></div>
+    <div class="wx-row"><div class="wx-p">Panel 5</div>
+      <div class="wx-s">玉簡合璧：書法與程式同卷</div>
+      <div class="wx-d"><b>Continuous Governance｜跨域</b>　Input：Logs, Incident Reports　·　Tool：Audit、Drift Detection、Post-Market Monitoring　·　Output：Updated Policy, System Updates</div></div>
+  </div>
+  <style id="ascRewardCss">
+  .frag-rewards{margin-top:26px;border-top:1px solid rgba(201,169,97,.35);padding-top:20px}
+  .fr-h{font-size:16px;color:#e4c67a;letter-spacing:.08em;margin-bottom:14px}
+  .fr-h small{font-size:12px;color:#9fb0b5;letter-spacing:0;margin-left:10px}
+  .fr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .fr-item{text-align:left;border:1px solid #3b4a50;background:#131f2b;padding:12px 14px;cursor:pointer;min-height:112px}
+  .fr-item:hover{border-color:#b9924a}
+  .fr-item.on{border-color:#c9a961;background:#1a2935}
+  .fr-item.need{border-style:dashed}
+  .fr-item b{display:block;color:#e4c67a;font-size:13.5px;margin-bottom:6px}
+  .fr-item span{display:block;color:#c9d2d3;font-size:11.5px;line-height:1.6}
+  .fr-item em{display:block;font-style:normal;color:#9a8a5f;font-size:11px;margin-top:8px;line-height:1.5}
+  </style>
+  <div class="frag-rewards" id="fragRewards">
+    <div class="fr-h">西津渡口 · 七枚記憶碎片 <small>通關獎勵：點已收集的碎片展開卷軸</small></div>
+    <div class="fr-grid">
+    <button type="button" class="fr-item" data-k="f1" data-scene="assets/secret-city-wall.svg?sharecode=GKWM77F4DJ"><b>1 · 基礎與門規</b><span>雲深林密尋仙路，風卷青衫踏塵途。</span><em></em></button>
+    <button type="button" class="fr-item" data-k="f2" data-scene="assets/bok-wuxia-ipo.jpg?sharecode=GKWM77F4DJ"><b>2 · 法規與盟約</b><span>十里桃花漫舊渡，一彎新月掛疏梧。</span><em></em></button>
+    <button type="button" class="fr-item" data-k="f3" data-scene="assets/bok-wuxia-ipo.jpg?sharecode=GKWM77F4DJ"><b>3 · 七道防線</b><span>我曾踏遍千山找你蹤跡，我曾飲盡風霜不肯忘記。</span><em></em></button>
+    <button type="button" class="fr-item" data-k="f4" data-scene="assets/bok-wuxia-ipo.jpg?sharecode=GKWM77F4DJ"><b>4 · 兵器庫與 Agentic</b><span>劍指星河破迷霧，情系山河入畫圖。</span><em></em></button>
+    <button type="button" class="fr-item" data-k="f5" data-scene="assets/secret-broken-sword.svg?sharecode=GKWM77F4DJ"><b>5 · 簽約陷阱</b><span>指尖猶存梅香軟，燈下縫的劍穗線。</span><em></em></button>
+    <button type="button" class="fr-item" data-k="f6" data-scene="assets/secret-ferry.svg?sharecode=GKWM77F4DJ"><b>6 · 四大護法</b><span>你說要守這萬里山河萬里，我便等你在桃花落的渡口。</span><em></em></button>
+    <button type="button" class="fr-item" data-k="f7" data-scene="assets/secret-finale-scroll.svg?sharecode=GKWM77F4DJ"><b>7 · 最終試煉</b><span>我尋到了西湖畔，卻永遠失去了你。</span><em></em></button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+</script>
+
+
+<footer>
+  <a href="#">13 指標 IPO × Tool 對照頁 →</a>
+</footer>
+
+</div>
+<script src="app-shell.js?sharecode=GKWM77F4DJ&v=20261209b"></script>
+</body>
+</html>

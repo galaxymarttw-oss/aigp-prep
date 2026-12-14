@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>迷途知返的渡口 · AIGP 備考系統</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#0a1218;color:#e9dcb6;
+    font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;
+    display:flex;align-items:center;justify-content:center;padding:26px;position:relative;overflow-x:hidden}
+  .petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+  .petal{position:absolute;top:-30px;width:12px;height:12px;border-radius:80% 0 80% 0;
+    background:#e8a7b6;opacity:.8;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(90px,105vh) rotate(520deg);opacity:0}}
+  .wrap{position:relative;z-index:2;width:min(780px,100%);text-align:center;
+    border:1px solid #7d6337;padding:0 0 34px;background:linear-gradient(160deg,#15212b,#0d1720);
+    box-shadow:0 24px 70px rgba(0,0,0,.6);animation:in .9s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .scene{display:block;width:100%;max-height:340px;object-fit:cover;object-position:center 38%;
+    border-bottom:1px solid rgba(201,169,97,.3);margin:0 0 24px}
+  .kicker{font-size:11.5px;letter-spacing:.34em;color:#c9a961;margin-bottom:10px}
+  .num{font-size:52px;color:rgba(201,169,97,.26);letter-spacing:.12em;margin:0 0 6px;font-family:Georgia,serif;line-height:1}
+  h1{font-size:clamp(21px,4vw,29px);font-weight:600;line-height:1.8;margin:6px 22px 16px;color:#f1e4bd}
+  p{font-size:14.5px;line-height:2.1;color:#cdd6d5;margin:8px 28px}
+  .bar{margin:26px 22px 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .bar a{padding:11px 24px;border:1px solid #b9924a;background:#111c28;color:#e4c67a;
+    font-size:14px;text-decoration:none;letter-spacing:.06em}
+  .bar a.gold{background:#8a6c38;color:#fff6dc;border-color:#d4af37;box-shadow:0 0 22px rgba(212,175,55,.28)}
+  .bar a:hover{background:#1e3040}.bar a.gold:hover{background:#9c7c42}
+  .foot{margin-top:22px;font-size:12px;color:#7f8f94;letter-spacing:.08em}
+  @media(max-width:600px){.wrap{padding-bottom:28px}.scene{max-height:230px}h1{margin:6px 16px 14px}p{margin:8px 18px}}
+</style>
+</head>
+<body>
+<div class="petals" id="petals"></div>
+<div class="wrap">
+  <img class="scene" src="assets/panel7.jpg?sharecode=GKWM77F4DJ" alt="煙雨西津渡口，一道孤身俠客的背影">
+  <div class="kicker">迷 途 知 返 的 渡 口</div>
+  <div class="num">404</div>
+  <h1>大俠，你尋到了西湖畔，卻在這雲深林密中迷了路。</h1>
+  <p>這條路（頁面）已經被江湖的風沙掩埋。請點擊下方按鈕，回到【西津渡口（首頁）】，我們當年的約定還在等你。</p>
+  <div class="bar">
+    <a class="gold" href="index.html?sharecode=GKWM77F4DJ">重返襄陽（回首頁）</a>
+    <a href="cn.html?sharecode=GKWM77F4DJ">简体版首页</a>
+  </div>
+  <div class="foot">AIGP 備考系統　·　治理者法典　·　朱貞佑 Chen Yu Chu</div>
+</div>
+
+</body>
+</html>

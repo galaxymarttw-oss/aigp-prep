@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AIGP 備考系統 sitemap — Designed & Developed by 朱貞佑 Chen Yu Chu PMP, ACP -->
+<!--
+  注意：平台的 App 分享域名需攜帶 sharecode 參數才會回傳 200（無參數回 403 + noindex）。
+  因此本 sitemap 的 <loc> 一律帶上 sharecode，搜尋引擎爬蟲才能取得內容。
+  sharecode 綁定 App（重新部署不變）。
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://aigp-exam-prep.app.workbuddy.host/?sharecode=GKWM77F4DJ</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aigp-exam-prep.app.workbuddy.host/?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aigp-exam-prep.app.workbuddy.host/cn.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aigp-exam-prep.app.workbuddy.host/en.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aigp-exam-prep.app.workbuddy.host/?sharecode=GKWM77F4DJ"/>
+  </url>
+  <url>
+    <loc>https://aigp-exam-prep.app.workbuddy.host/author.html?sharecode=GKWM77F4DJ</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aigp-exam-prep.app.workbuddy.host/author.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aigp-exam-prep.app.workbuddy.host/author-cn.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aigp-exam-prep.app.workbuddy.host/en.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aigp-exam-prep.app.workbuddy.host/author.html?sharecode=GKWM77F4DJ"/>
+  </url>
+  <url>
+    <loc>https://aigp-exam-prep.app.workbuddy.host/cn.html?sharecode=GKWM77F4DJ</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aigp-exam-prep.app.workbuddy.host/cn.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aigp-exam-prep.app.workbuddy.host/?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aigp-exam-prep.app.workbuddy.host/?sharecode=GKWM77F4DJ"/>
+  </url>
+  <url>
+    <loc>https://aigp-exam-prep.app.workbuddy.host/author-cn.html?sharecode=GKWM77F4DJ</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aigp-exam-prep.app.workbuddy.host/author-cn.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aigp-exam-prep.app.workbuddy.host/author.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aigp-exam-prep.app.workbuddy.host/author.html?sharecode=GKWM77F4DJ"/>
+  </url>
+  <url>
+    <loc>https://aigp-exam-prep.app.workbuddy.host/en.html?sharecode=GKWM77F4DJ</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aigp-exam-prep.app.workbuddy.host/en.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aigp-exam-prep.app.workbuddy.host/author.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aigp-exam-prep.app.workbuddy.host/en.html?sharecode=GKWM77F4DJ"/>
+  </url>
+  <url>
+    <loc>https://aigp-exam-prep.app.workbuddy.host/mock-court.html?sharecode=GKWM77F4DJ</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aigp-exam-prep.app.workbuddy.host/mock-court.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aigp-exam-prep.app.workbuddy.host/mock-court-cn.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aigp-exam-prep.app.workbuddy.host/mock-court.html?sharecode=GKWM77F4DJ"/>
+  </url>
+  <url>
+    <loc>https://aigp-exam-prep.app.workbuddy.host/mock-court-cn.html?sharecode=GKWM77F4DJ</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aigp-exam-prep.app.workbuddy.host/mock-court-cn.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aigp-exam-prep.app.workbuddy.host/mock-court.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aigp-exam-prep.app.workbuddy.host/mock-court.html?sharecode=GKWM77F4DJ"/>
+  </url>
+  <url>
+    <loc>https://aigp-exam-prep.app.workbuddy.host/fanli.html?sharecode=GKWM77F4DJ</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aigp-exam-prep.app.workbuddy.host/fanli.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aigp-exam-prep.app.workbuddy.host/fanli.html?sharecode=GKWM77F4DJ"/>
+  </url>
+<!-- BOOK-SITEMAP START -->
+  <url>
+    <loc>https://aigp-exam-prep.app.workbuddy.host/book.html?sharecode=GKWM77F4DJ</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aigp-exam-prep.app.workbuddy.host/book.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aigp-exam-prep.app.workbuddy.host/book_cn.html?sharecode=GKWM77F4DJ"/>
+  </url>
+  <url>
+    <loc>https://aigp-exam-prep.app.workbuddy.host/book_cn.html?sharecode=GKWM77F4DJ</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://aigp-exam-prep.app.workbuddy.host/book.html?sharecode=GKWM77F4DJ"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aigp-exam-prep.app.workbuddy.host/book_cn.html?sharecode=GKWM77F4DJ"/>
+  </url>
+  <!-- BOOK-SITEMAP END -->
+</urlset>

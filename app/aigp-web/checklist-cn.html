@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>治理者法典 · AIGP 备考打卡清单</title>
+<style>
+:root{
+  --paper:#faf7f0; --ink:#2b2b28; --ink2:#6f6a60; --line:#e4dccd;
+  --seal:#9E2B22; --seal-soft:#f4e7e4; --card:#fffdf8; --gold:#a8894f;
+  --serif:"Songti TC","Noto Serif TC","Source Han Serif TC",Georgia,serif;
+  --sans:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.72;
+  -webkit-text-size-adjust:100%;padding:22px 14px 90px}
+.wrap{max-width:860px;margin:0 auto}
+
+/* header */
+header{text-align:center;padding:10px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+h1{font-family:var(--serif);font-size:23px;letter-spacing:.05em;margin:0 0 6px;font-weight:700}
+.sub{color:var(--ink2);font-size:12.5px;margin:0}
+.exam-date{margin:14px 0 4px;font-size:13.5px;color:var(--ink2)}
+.exam-date input{font-family:var(--sans);font-size:14px;padding:5px 8px;border:1px solid var(--line);
+  border-radius:6px;background:var(--card);color:var(--ink)}
+
+/* progress */
+.progress{margin:16px 0 6px}
+.bar-wrap{height:10px;background:#ece5d8;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#b23a2f,#9E2B22);transition:width .3s;border-radius:20px}
+.pmeta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);margin-top:6px}
+.pmeta b{color:var(--seal);font-size:15px}
+
+/* toolbar */
+.toolbar{display:flex;gap:10px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-size:13px;padding:7px 16px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);border-radius:20px;cursor:pointer}
+.btn:hover{border-color:var(--seal);color:var(--seal)}
+.btn.primary{background:var(--seal);color:#fff;border-color:var(--seal)}
+
+/* phase */
+.phase{margin:30px 0 8px}
+.phase h2{font-family:var(--serif);font-size:18px;letter-spacing:.04em;margin:0 0 4px;
+  padding-left:12px;border-left:4px solid var(--seal);font-weight:700}
+.phase .pdesc{color:var(--ink2);font-size:12.5px;margin:0 0 14px;padding-left:16px}
+
+/* week card */
+.week{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:18px 18px 16px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.week h3{font-family:var(--serif);font-size:16px;margin:0 0 2px;display:flex;
+  justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.week h3 .dates{font-family:var(--sans);font-size:12px;color:var(--gold);font-weight:400;letter-spacing:.02em}
+.goal{font-size:12.5px;color:var(--seal);background:var(--seal-soft);display:inline-block;
+  padding:3px 10px;border-radius:14px;margin:6px 0 12px}
+
+/* checklist */
+ul.tasks{list-style:none;margin:0 0 12px;padding:0}
+ul.tasks li{margin:0 0 2px}
+label.chk{display:flex;gap:11px;align-items:flex-start;font-size:14px;
+  padding:8px 4px;border-radius:8px;cursor:pointer;transition:background .15s}
+label.chk:hover{background:#f6f1e7}
+label.chk input{appearance:none;-webkit-appearance:none;width:19px;height:19px;min-width:19px;
+  border:1.6px solid #c9bfae;border-radius:5px;margin-top:2px;position:relative;cursor:pointer;background:#fff}
+label.chk input:checked{background:var(--seal);border-color:var(--seal)}
+label.chk input:checked::after{content:"";position:absolute;left:5.5px;top:1.5px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
+label.chk input:checked ~ span{color:#a9a196;text-decoration:line-through}
+label.chk span{flex:1}
+.tag{display:inline-block;font-size:11px;color:var(--ink2);border:1px solid var(--line);
+  border-radius:10px;padding:0 7px;margin-left:6px;vertical-align:1px}
+
+/* daily row */
+.daily{margin-top:10px;padding-top:12px;border-top:1px dashed var(--line);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.daily .dl-label{margin-right:4px}
+.day{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border:1px solid var(--line);
+  border-radius:14px;background:#fff;cursor:pointer}
+.day input{appearance:none;-webkit-appearance:none;width:15px;height:15px;border:1.5px solid #c9bfae;
+  border-radius:50%;position:relative;cursor:pointer}
+.day input:checked{background:var(--gold);border-color:var(--gold)}
+.day input:checked::after{content:"";position:absolute;left:4px;top:1.5px;width:4px;height:8px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.day:has(input:checked){border-color:var(--gold);background:#fbf6ec}
+
+/* exam-day node */
+.node{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.node:last-child{border-bottom:none}
+.node .when{min-width:92px;font-family:var(--serif);font-size:13px;color:var(--seal);font-weight:700}
+.node .when small{display:block;font-family:var(--sans);color:var(--gold);font-weight:400;font-size:11.5px}
+
+/* startup form */
+.startup{background:linear-gradient(180deg,#fffdf8,#f8f2e6);border:1px solid var(--line);
+  border-radius:12px;padding:20px;margin-top:30px}
+.startup h2{font-family:var(--serif);font-size:17px;margin:0 0 14px;letter-spacing:.04em}
+.row{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap;font-size:14px}
+.row > span:first-child{min-width:112px;color:var(--ink2);font-size:13px}
+.row input[type=time]{font-family:var(--sans);font-size:14px;padding:4px 8px;border:1px solid var(--line);
+  border-radius:6px;background:#fff;color:var(--ink)}
+.row label.mini{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--line);
+  border-radius:16px;background:#fff;cursor:pointer;font-size:13px}
+.row label.mini input{accent-color:var(--seal)}
+
+footer{text-align:center;color:var(--ink2);font-size:11.5px;margin-top:34px;line-height:1.9}
+footer .seal{font-family:var(--serif);color:var(--seal);letter-spacing:.1em}
+
+/* learning order notes */
+.notes{margin:22px 0 10px}
+.disclaimer{background:#fdf6e6;border:1px solid #e8d9b8;border-left:4px solid var(--gold);
+  border-radius:8px;padding:12px 14px;font-size:12.5px;color:#6b5b3a;line-height:1.72}
+.disclaimer b{color:#8a6a2f}
+.notes-h{font-family:var(--serif);font-size:17px;margin:18px 0 10px;letter-spacing:.04em;font-weight:700}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:12px;margin-bottom:13px;font-size:13.5px;line-height:1.72}
+.step-n{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--seal);color:#fff;
+  font-family:var(--serif);font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.steps b{color:var(--seal)}
+.hl{color:var(--seal);font-weight:600;border-bottom:2px solid var(--seal-soft)}
+
+/* print */
+@media print{
+  body{background:#fff;padding:0;font-size:11.5px}
+  .toolbar,.exam-date input,.no-print{display:none!important}
+  .week,.startup{break-inside:avoid;box-shadow:none;border-color:#bbb}
+  .phase{break-before:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header{margin-bottom:10px}
+  a{color:inherit;text-decoration:none}
+}
+@media (max-width:520px){
+  h1{font-size:20px}
+  .week{padding:15px 13px}
+  label.chk{font-size:13.5px}
+  .node{flex-direction:column;gap:4px}
+  .node .when{min-width:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>治理者法典 · AIGP 备考打卡清单</h1>
+  <p class="sub">BoK v2.1（有效至 2027 年 2 月）· 100 题 / 2 小时 45 分 · 及格 300 / 500</p>
+  <p class="sub" style="margin-top:2px">共 6 周（42 天）· 每日 45–75 分 ≈ 总投入 30 小时 · 与「一键导出 .ics」同一基准</p>
+  <div class="exam-date">我的考试日：<input type="date" id="examDate"> <span style="font-size:12px">（填入后自动排出每周日期）</span></div>
+
+  <div class="progress">
+    <div class="bar-wrap"><div class="bar" id="bar"></div></div>
+    <div class="pmeta"><span>整体完成度 <b id="pct">0%</b></span><span id="cnt">0 / 0</span></div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn primary" onclick="window.print()">打印 / 存成 PDF</button>
+    <button class="btn" id="resetBtn">重置全部勾选</button>
+  </div>
+</header>
+
+<!-- ================= 学习顺序要诀 ================= -->
+<section class="notes">
+  <div class="disclaimer">
+    ⚠️ <b>清白声明：</b>本清单非 IAPP 官方教材，仅为个人备考整理；一切内容以官方 <b>BoK v2.1 原文</b>为最终依据。建议先下载官方 BoK 对照使用，避免误差。
+  </div>
+
+  <h2 class="notes-h">建议学习顺序（三步）</h2>
+  <ol class="steps">
+    <li>
+      <span class="step-n">1</span>
+      <div><b>翻面卡片打基础</b>──严格照「能力指标 → 知识主题 → 术语定义」三层架构由上而下吃透。特别区分易混概念：<span class="hl">透明度 ≠ 可解释性 ≠ 可问责性</span>（这是高频失分点）。每张卡至少复习 2–3 轮，善用间隔复习法。</div>
+    </li>
+    <li>
+      <span class="step-n">2</span>
+      <div><b>模拟法庭创建判例思维</b>──不要只记答案，重点理解「为什么这样裁、适用哪条 BoK、权责怎么分」。儿童 AI／Agent 代理／医疗 AI 三案反复做；考试常把「责任归属」包在场景里考。</div>
+    </li>
+    <li>
+      <span class="step-n">3</span>
+      <div><b>选择题 ＋ 错题本强化弱项</b>──按四大领域分配时间（<span class="hl">I.C／III／IV 权重最高</span>，多投入）。错题本不只记答案，要写一句「我当时为什么选错、题眼是哪个、下次怎么识别这个陷阱」。累积约 200 题熟练度后，再做完整 100 题模考，限时闭书仿真真实节奏。</div>
+    </li>
+  </ol>
+</section>
+
+<!-- ================= 阶段一 ================= -->
+<section class="phase">
+  <h2>阶段一 · 基础打底（第 1–2 周）</h2>
+  <p class="pdesc">内核：翻面卡片全刷一遍，创建知识地图。每日 45–60 分。</p>
+
+  <article class="week" data-week="1">
+    <h3>第 1 周 <span class="dates"></span></h3>
+    <div class="goal">领域 I 治理基础（74 题）＋ 领域 II 法律与框架（57 题）</div>
+    <ul class="tasks">
+      <li><label class="chk"><input type="checkbox" data-id="w1t1"><span>翻面卡：领域 I（I.A／I.B／I.C）全部翻完 1 轮</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w1t2"><span>翻面卡：领域 II（II.A–II.D）全部翻完 1 轮</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w1t3"><span>每张卡标记「不熟 / 已掌握」<span class="tag">网站「翻面卡」分页可标记</span></span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w1t4"><span>读官方 BoK v2.1 对应原文（领域 I、II 章节）</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w1t5"><span>周日：回顾本周所有标为「不熟」的卡片</span></label></li>
+    </ul>
+    <div class="daily">
+      <span class="dl-label">每日 45–60 分打卡：</span>
+      <label class="day"><input type="checkbox" data-id="w1d1">一</label>
+      <label class="day"><input type="checkbox" data-id="w1d2">二</label>
+      <label class="day"><input type="checkbox" data-id="w1d3">三</label>
+      <label class="day"><input type="checkbox" data-id="w1d4">四</label>
+      <label class="day"><input type="checkbox" data-id="w1d5">五</label>
+      <label class="day"><input type="checkbox" data-id="w1d6">六</label>
+      <label class="day"><input type="checkbox" data-id="w1d7">日</label>
+    </div>
+  </article>
+
+  <article class="week" data-week="2">
+    <h3>第 2 周 <span class="dates"></span></h3>
+    <div class="goal">领域 III 治理开发（44 题）＋ 领域 IV 治理部署（49 题）</div>
+    <ul class="tasks">
+      <li><label class="chk"><input type="checkbox" data-id="w2t1"><span>翻面卡：领域 III（III.A／III.B／III.C）翻完 1 轮</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w2t2"><span>翻面卡：领域 IV（IV.A／IV.B／IV.C）翻完 1 轮</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w2t3"><span>记住权重：III＋IV 共 93 题，是分数最重的两域</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w2t4"><span>整理易混清单：透明度／可解释／可问责；EU AI Act 风险等级划分</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w2t5"><span>读 BoK 对应原文（领域 III、IV）</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w2t6"><span>周日：回顾本周「不熟」卡片</span></label></li>
+    </ul>
+    <div class="daily">
+      <span class="dl-label">每日 45–60 分打卡：</span>
+      <label class="day"><input type="checkbox" data-id="w2d1">一</label>
+      <label class="day"><input type="checkbox" data-id="w2d2">二</label>
+      <label class="day"><input type="checkbox" data-id="w2d3">三</label>
+      <label class="day"><input type="checkbox" data-id="w2d4">四</label>
+      <label class="day"><input type="checkbox" data-id="w2d5">五</label>
+      <label class="day"><input type="checkbox" data-id="w2d6">六</label>
+      <label class="day"><input type="checkbox" data-id="w2d7">日</label>
+    </div>
+  </article>
+</section>
+
+<!-- ================= 阶段二 ================= -->
+<section class="phase">
+  <h2>阶段二 · 强化应用（第 3–4 周）</h2>
+  <p class="pdesc">内核：模拟法庭 ＋ 选择题，把知识变成判断力。每日 60 分。</p>
+
+  <article class="week" data-week="3">
+    <h3>第 3 周 <span class="dates"></span></h3>
+    <div class="goal">模拟法庭 3 案 ＋ 选择题按领域练</div>
+    <ul class="tasks">
+      <li><label class="chk"><input type="checkbox" data-id="w3t1"><span>案例 01｜面向儿童的 AI 陪伴聊天机器人 —— 完全吃透，能说出「为什么这样裁」</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w3t2"><span>案例 02｜Agentic AI 自主交易代理的责任归属</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w3t3"><span>案例 03｜医疗 AI 诊断辅助的部署后监控失准</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w3t4"><span>选择题累积做完 ≥ 80 题（优先弱域：III、IV）</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w3t5"><span>每题错了必写：错因／题眼／下次怎么防 → 进错题本</span></label></li>
+    </ul>
+    <div class="daily">
+      <span class="dl-label">每日 60 分打卡：</span>
+      <label class="day"><input type="checkbox" data-id="w3d1">一</label>
+      <label class="day"><input type="checkbox" data-id="w3d2">二</label>
+      <label class="day"><input type="checkbox" data-id="w3d3">三</label>
+      <label class="day"><input type="checkbox" data-id="w3d4">四</label>
+      <label class="day"><input type="checkbox" data-id="w3d5">五</label>
+      <label class="day"><input type="checkbox" data-id="w3d6">六</label>
+      <label class="day"><input type="checkbox" data-id="w3d7">日</label>
+    </div>
+  </article>
+
+  <article class="week" data-week="4">
+    <h3>第 4 周 <span class="dates"></span></h3>
+    <div class="goal">错题本回顾 ＋ 全领域混合练习</div>
+    <ul class="tasks">
+      <li><label class="chk"><input type="checkbox" data-id="w4t1"><span>错题本全部重做一次</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w4t2"><span>回头看 13 个能力单元，只翻「不熟」标记的卡片</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w4t3"><span>对官方 BoK 补齐模糊点</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w4t4"><span>全领域混合练习 ≥ 120 题（本周结束时累积熟练达约 200 题）</span></label></li>
+<li><label class="chk"><input type="checkbox" data-id="w4t5"><span>累积达 200 题后，做第一次完整 100 题限时模考（闭书）</span></label></li>
+    </ul>
+    <div class="daily">
+      <span class="dl-label">每日 60 分打卡：</span>
+      <label class="day"><input type="checkbox" data-id="w4d1">一</label>
+      <label class="day"><input type="checkbox" data-id="w4d2">二</label>
+      <label class="day"><input type="checkbox" data-id="w4d3">三</label>
+      <label class="day"><input type="checkbox" data-id="w4d4">四</label>
+      <label class="day"><input type="checkbox" data-id="w4d5">五</label>
+      <label class="day"><input type="checkbox" data-id="w4d6">六</label>
+      <label class="day"><input type="checkbox" data-id="w4d7">日</label>
+    </div>
+  </article>
+</section>
+
+<!-- ================= 阶段三 ================= -->
+<section class="phase">
+  <h2>阶段三 · 缓冲与冲刺（第 5–6 周）</h2>
+  <p class="pdesc">内核：补漏 ＋ 完整模考 ＋ 时机控制。第 5 周为弹性缓冲，进度超前可跳过。</p>
+
+  <article class="week" data-week="5">
+    <h3>第 5 周 · 缓冲补强 <span class="dates"></span></h3>
+    <div class="goal">弹性周：补齐落后进度、弱项专项</div>
+    <ul class="tasks">
+      <li><label class="chk"><input type="checkbox" data-id="w5t1"><span>若前面进度落后，本周把缺的卡片／题目补齐</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w5t2"><span>挑最弱的 2 个能力单元做专项（各 ≥ 20 题）</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w5t3"><span>第二次完整模考（可选，先熟悉节奏）</span></label></li>
+      <li><label class="chk"><input type="checkbox" data-id="w5t4"><span>把「不熟」卡片清单压到 ≤ 10 张</span></label></li>
+    </ul>
+    <div class="daily">
+      <span class="dl-label">每日打卡：</span>
+      <label class="day"><input type="checkbox" data-id="w5d1">一</label>
+      <label class="day"><input type="checkbox" data-id="w5d2">二</label>
+      <label class="day"><input type="checkbox" data-id="w5d3">三</label>
+      <label class="day"><input type="checkbox" data-id="w5d4">四</label>
+      <label class="day"><input type="checkbox" data-id="w5d5">五</label>
+      <label class="day"><input type="checkbox" data-id="w5d6">六</label>
+      <label class="day"><input type="checkbox" data-id="w5d7">日</label>
+    </div>
+  </article>
+
+  <article class="week" data-week="6">
+    <h3>第 6 周 · 冲刺模考（考前 7 天）<span class="dates"></span></h3>
+    <div class="goal">完整模考 ＋ 时机控制 ＋ 考试细节</div>
+
+    <div class="node">
+      <div class="when">考前 7 天<small data-offset="7"></small></div>
+      <label class="chk"><input type="checkbox" data-id="w6t1"><span>做完整 100 题模考：限时 2h45m，含 15 分中场休息，完全仿真真实节奏</span></label>
+    </div>
+    <div class="node">
+      <div class="when">考前 5 天<small data-offset="5"></small></div>
+      <label class="chk"><input type="checkbox" data-id="w6t2"><span>错题本第 3 轮回顾 ＋ 速记卡快速过一遍（目标：错题重错率 = 0）</span></label>
+    </div>
+    <div class="node">
+      <div class="when">考前 3 天<small data-offset="3"></small></div>
+      <label class="chk"><input type="checkbox" data-id="w6t3"><span>只翻「已掌握→不熟」卡片 ＋ BoK 重点章节扫描。<b>不再做新题</b>，只保手感</span></label>
+    </div>
+    <div class="node">
+      <div class="when">考前 1 天<small data-offset="1"></small></div>
+      <label class="chk"><input type="checkbox" data-id="w6t4"><span>在线考：跑 Pearson VUE OnVUE 系统检查；确认证件、考试链接、网络环境</span></label>
+    </div>
+    <div class="node">
+      <div class="when">考前 1 天<small data-offset="1"></small></div>
+      <label class="chk"><input type="checkbox" data-id="w6t5"><span>早睡，不熬夜冲刺 —— 心态 &gt; 临时记忆</span></label>
+    </div>
+
+    <div class="daily">
+      <span class="dl-label">最后一周每日打卡：</span>
+      <label class="day"><input type="checkbox" data-id="w6d1">一</label>
+      <label class="day"><input type="checkbox" data-id="w6d2">二</label>
+      <label class="day"><input type="checkbox" data-id="w6d3">三</label>
+      <label class="day"><input type="checkbox" data-id="w6d4">四</label>
+      <label class="day"><input type="checkbox" data-id="w6d5">五</label>
+      <label class="day"><input type="checkbox" data-id="w6d6">六</label>
+      <label class="day"><input type="checkbox" data-id="w6d7">日</label>
+    </div>
+  </article>
+</section>
+
+<!-- ================= 起手式 ================= -->
+<section class="startup">
+  <h2>你的专属起手式</h2>
+  <div class="row"><span>考试日</span><input type="date" id="examDate2"> <span style="font-size:12px;color:var(--ink2)">（与上方同步）</span></div>
+  <div class="row"><span>每日常规学习时段</span><input type="time" id="t1"> <span>–</span> <input type="time" id="t2"></div>
+  <div class="row"><span>每周补强日</span>
+    <label class="mini"><input type="checkbox" data-id="fix1">一</label>
+    <label class="mini"><input type="checkbox" data-id="fix2">二</label>
+    <label class="mini"><input type="checkbox" data-id="fix3">三</label>
+    <label class="mini"><input type="checkbox" data-id="fix4">四</label>
+    <label class="mini"><input type="checkbox" data-id="fix5">五</label>
+    <label class="mini"><input type="checkbox" data-id="fix6">六</label>
+    <label class="mini"><input type="checkbox" data-id="fix7">日</label>
+  </div>
+  <div class="row"><span>前置准备</span>
+    <label class="mini"><input type="checkbox" data-id="pre1">已下载官方 BoK v2.1</label>
+    <label class="mini"><input type="checkbox" data-id="pre2">已注册 MyIAPP</label>
+    <label class="mini"><input type="checkbox" data-id="pre3">已看过模拟法庭 3 案</label>
+  </div>
+</section>
+
+<footer>
+  <div class="seal">治理者法典</div>
+  BoK v2.1 有效期至 2027 年 2 月初 · 建议于一年内考完，建议不拖超过 8 周<br>
+  本清单勾选状态自动存于本机浏览器；换设备或清除浏览数据会重置
+</footer>
+
+</div>
+
+
+</body>
+</html>
