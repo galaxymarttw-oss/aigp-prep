@@ -88,3 +88,93 @@ The public edition exists so that search engines can index the content and new u
 ### 3.1 Question-bank practice
 
 - The bank contains 250 questions. Users may begin practice by topic, by ability indicator, or in random mode.
+- Each question shows the stem, the options, and the answering state; the correct answer and explanation appear only after the answer is submitted.
+- The explanation must include the correct concept, why the wrong options are wrong, and the corresponding rhyme or character prompt, if any.
+- When a question is attempted again, only the most recent attempt counts toward the score, to prevent score farming.
+- If practice is interrupted and re-entered, the system shall return to the unfinished progress or clearly prompt the user to restart; answered records must not be lost.
+
+### 3.2 Flashcards
+
+- There are 73 flashcards. The front shows a term or question; the back shows the definition, an example, and a rhyme.
+- Users tap or press the space bar to flip a card, and may mark it “Got it” or “Not yet familiar.”
+- Cards marked “Not yet familiar” appear first in later review.
+- The flashcard completion rate feeds the “Memory Consolidation” indicator on the ability report card.
+
+### 3.3 Wrong-answer notebook
+
+- Incorrectly answered questions are added to the notebook automatically. Once reworked correctly they are marked as overcome, while the historical count is retained.
+- The notebook can be filtered by topic and ability indicator, and rework can begin with one tap.
+- The pass rate on reworked wrong answers feeds the “Memory Consolidation” indicator.
+- If the user has never answered incorrectly, the notebook shows an empty-state explanation and no points are deducted for it.
+
+### 3.4 Case questions
+
+- Case questions are presented as scenarios and require the user to judge risk, stakeholders, applicable regulations, or a governance decision.
+- Each case question must be tagged with its primary ability indicator (Risk Identification, Regulatory Application, or Practical Decision-Making).
+- The explanation must point out the key clues in the scenario and set out the reasoning steps, not merely give the answer.
+
+### 3.5 Mock examination
+
+- The mock examination contains 100 questions and is available only in the WorkBuddy full edition; it is not enabled in the public or free edition.
+- The mock examination is timed. Answers are not shown during the sitting; after submission, the score, question-by-question explanations, and ability analysis are shown.
+- The mock-examination result feeds the “Practical Decision-Making” indicator, weighted as in 3.7.
+- If the user leaves an unfinished mock examination midway, the system shall ask whether to keep the progress; the attempt must not be counted directly toward the score.
+
+### 3.6 Study plan
+
+- Based on the weakest area on the ability report card, the system suggests the day's practice topic and number of questions.
+- The plan shows today's tasks, completed progress, and the flashcards and wrong answers recommended for review.
+- When the user completes a task, the plan updates immediately; incomplete tasks carry no penalty and no deduction.
+- The study plan is a suggestion, not a lock; users remain free to choose any practice.
+
+### 3.7 Ability report card
+
+The ability report card presents the candidate's state through five indicators, each weighted at 20%, for a maximum of 100 points.
+
+| Indicator | Weight | Source of calculation | Unlock threshold |
+|---|---:|---|---:|
+| Governance Foundations | 20% | Correct rate on governance-principle and framework-concept questions | 20 questions practiced |
+| Risk Identification | 20% | Correct rate on scenario questions identifying risks and stakeholders | 10 questions practiced |
+| Regulatory Application | 20% | Correct rate on cases applying regulations such as the GDPR and the EU AI Act | 10 questions practiced |
+| Practical Decision-Making | 20% | Case questions 60% + mock examination 40% | 10 case questions practiced |
+| Memory Consolidation | 20% | Flashcard review 50% + wrong-answer rework 50% | 15 cards flipped |
+
+Calculation rules:
+
+1. An individual score = correct answers in that area ÷ questions answered in that area × 100, rounded to the nearest integer.
+2. Only the most recent attempt at each question counts.
+3. Below the unlock threshold, the area shows “Not enough practice yet (n practiced / threshold)” and shows no score; no fabricated score is given.
+4. When there is no mock-examination result yet, “Practical Decision-Making” is calculated from case questions alone and annotated “Mock examination not yet included.”
+5. When there are no wrong answers yet, “Memory Consolidation” is calculated from flashcard review alone, with no deduction.
+6. The overall assessment is shown only after all five areas are unlocked. Overall assessment = the average of the five scores, rounded to the nearest integer, and must be verifiable by the user by hand.
+7. The weakest area is marked “← Practice this first” and links to the corresponding practice entry point.
+
+Level correspondence:
+
+| Overall assessment | Level |
+|---:|---|
+| 90 and above | Governor |
+| 80–89 | Gatekeeper |
+| 70–79 | In Training |
+| Below 70 | Come Back for Tea and Practice |
+
+Example: the five areas are 92, 84, 78, 88, and 73 in order. Overall assessment = (92 + 84 + 78 + 88 + 73) ÷ 5 = 83, the level is “Gatekeeper,” and the weakest area is “Memory Consolidation” at 73.
+
+### 3.8 Roles of Guo Jing and Xiaolongnü
+
+| Character | Indicators covered | Role |
+|---|---|---|
+| Guo Jing | Governance Foundations, Practical Decision-Making | Foundations and execution; solid practice |
+| Xiaolongnü | Memory Consolidation, Regulatory Application | Memory and the text of the rules; cool precision |
+
+- The report card shows one line of commentary from each character, selected by the average score band of the indicators that character covers.
+- Example commentary: at 90 and above, Guo Jing says “Solid foundations, a steady hand”; below 70, Guo Jing says “No hurry — come back for tea first.”
+- Commentary must exist in Chinese and English. When the language is switched, scores do not change and the commentary switches with it.
+- Character animation and rhymes serve memory; they must not obscure questions or answers.
+
+### 3.9 Share image
+
+- Users may save the report card as a share image, 1080 × 1350 pixels.
+- The share image includes the system name, the five scores (or the range visible in the free edition), the overall assessment, the level, and one line of commentary.
+- The share image must not include a name, account, email address, or any other personal data.
+- The share image is generated locally and is not uploaded to a server.
