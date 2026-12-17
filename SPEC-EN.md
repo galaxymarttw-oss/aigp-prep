@@ -178,3 +178,196 @@ Example: the five areas are 92, 84, 78, 88, and 73 in order. Overall assessment 
 - The share image includes the system name, the five scores (or the range visible in the free edition), the overall assessment, the level, and one line of commentary.
 - The share image must not include a name, account, email address, or any other personal data.
 - The share image is generated locally and is not uploaded to a server.
+
+## 4. Interface and Flow
+
+### 4.1 Home page
+
+The home page shall let the user see, on a single screen:
+
+- The system name and a one-line positioning statement.
+- The main entry points: question-bank practice, flashcards, wrong-answer notebook, case questions, study plan, and ability report card.
+- The mock-examination entry point, shown only in the WorkBuddy full edition; in other editions an explanation is shown or nothing is shown, and there must be no button that does nothing when tapped.
+- The Chinese–English switch, in a fixed, easy-to-find position.
+- An entry point explaining the difference between the free and Advanced editions.
+
+### 4.2 Practice flow
+
+1. The user selects a practice mode and topic.
+2. The system presents questions one at a time; the user answers and submits.
+3. The system shows the correct answer, explanation, and rhyme; the user taps “Next question” to continue.
+4. At the end of practice, the system shows the correct rate for the session, the number of wrong answers, and a “View report card” entry point.
+5. Wrong answers enter the wrong-answer notebook automatically; the user need not save them manually.
+
+### 4.3 Report-card modal
+
+- Tapping “Ability Report Card” opens a modal titled “AIGP | Ability Report Card.”
+- The five indicators are shown in order, each with its score or its “Not enough practice yet” state.
+- The overall assessment is shown in large red type; if not all areas are unlocked, the modal shows which are still missing.
+- Below, the commentary from Guo Jing and Xiaolongnü is shown.
+- The buttons are “OK” and “Save image to share.” Tapping outside the modal or pressing Esc closes it.
+
+### 4.4 Free-edition and Advanced-edition masking
+
+- The free-edition report card shows the overall assessment, the level, the weakest area, and one line of commentary.
+- In the free edition, the five-area breakdown is masked, with an explanation that the Advanced edition shows the breakdown.
+- Masked scores must not be written into the front-end data; the mask is visual only, so that users cannot read the scores from the source code.
+- The mask must not cover content the free edition promises to show, and must not use misleading wording to induce payment.
+
+## 5. Data Specification
+
+### 5.1 Question tagging fields
+
+Each question contains at least the following fields:
+
+| Field | Description |
+|---|---|
+| `id` | Unique question identifier |
+| `topic` | Topic classification |
+| `ability` | Corresponding ability indicator, one of the five |
+| `type` | Concept question, scenario question, case question, or mock-examination question |
+| `stem_zh` / `stem_en` | Question stem in Chinese and English |
+| `options_zh` / `options_en` | Options in Chinese and English |
+| `answer` | Correct answer |
+| `explanation_zh` / `explanation_en` | Explanation in Chinese and English |
+| `mnemonic` | Memory rhyme; left empty if none, never fabricated |
+
+A flashcard contains at least `id`, front text, back text, rhyme, and corresponding topic, with Chinese and English fields handled as for questions.
+
+### 5.2 Local storage structure
+
+Learning records are stored locally on the user's device. The structure contains at least:
+
+- The most recent result and attempt count for each question.
+- The wrong-answer list, with the wrong-answer count for each question and whether it has been overcome.
+- Flashcard marking state (“Got it” / “Not yet familiar”) and review count.
+- Mock-examination score and completion time (full edition).
+- Language preference and study-plan completion state.
+
+When the report card is opened, the system recalculates immediately from the local records and does not use a stale cached score. Users may clear their learning records; a confirmation must appear before clearing, and after clearing the report card returns to its not-yet-unlocked state.
+
+### 5.3 Privacy principles
+
+- Personal data, answering records, and scores are not uploaded to a server.
+- Users are not required to provide a name or email address to use the core functions of the free edition.
+- The share image contains no personal data; see 3.9.
+- If accounts or cloud synchronisation are added in future, a separate specification is required, with the product owner's consent.
+
+## 6. Principles for Chinese and English Text
+
+- The Chinese and English editions are two languages of one system. Switching language leaves learning progress, scores, and wrong-answer records unchanged.
+- Names of regulations and frameworks keep their original form with a Chinese explanation; for example, GDPR and the EU AI Act are given in full or in Chinese translation at first mention.
+- Terminology is translated consistently; the same term must not appear in two renderings across questions, flashcards, and explanations.
+- Rhymes are optimised for memory in Chinese. The English edition keeps a meaning-based rendering of each rhyme and notes the key points of the original; it must not translate word for word at the cost of the memory effect.
+- Interface text in Chinese and English is maintained in a single correspondence table. New text is completed in both languages at the same time, never in one alone.
+- Level names in Chinese and English: 治理者 / Governor, 守門人 / Gatekeeper, 修行中 / In Training, 回來喝茶再練 / Come Back for Tea and Practice.
+
+## 7. Free Edition and Advanced Edition
+
+| Feature | Free edition | Advanced / full edition |
+|---|---|---|
+| Question-bank practice (250 questions) | Available | Available |
+| Flashcards (73 cards) | Available | Available |
+| Wrong-answer notebook | Available | Available |
+| Case questions | Available | Available |
+| Study plan | Basic suggestions | Review order arranged from the breakdown |
+| Ability report card: overall assessment and level | Visible | Visible |
+| Five-area breakdown scores | Masked | Visible |
+| Commentary from Guo Jing and Xiaolongnü | One line | Both lines in full |
+| Improvement suggestions and links to practice | Weakest area only | All five areas |
+| Mock examination (100 questions) | Not provided | Provided in the WorkBuddy full edition |
+| Share image | Can be saved, with the visible range | Can be saved, with the full breakdown |
+
+The Advanced-edition price, payment method, and activation link are to be confirmed by the product owner; this document contains no price figures.
+
+## 8. Non-Functional Requirements
+
+### 8.1 Speed
+
+- The home page and practice pages shall open quickly on an ordinary connection, with no noticeable wait when moving between questions.
+- When the report card opens, it recalculates and displays immediately; it must not show an old score first and then jump to a new one.
+
+### 8.2 Mobile layout
+
+- The mobile layout must not overflow horizontally; stems, options, and buttons are fully visible.
+- Tap targets for buttons and options are large enough for one-handed use.
+- The report-card modal scrolls on mobile, and the “OK” and “Save image to share” buttons are not obscured.
+
+### 8.3 Accessibility
+
+- Text and background contrast is sufficient. Beyond the red overall assessment, the level is also labelled in text; information is not conveyed by colour alone.
+- The modal is keyboard-operable: Esc closes it and Tab moves focus.
+- Images and animation have alternative text; turning animation off does not affect core functions.
+
+### 8.4 Compatibility and stability
+
+- The system works in mainstream mobile and desktop browsers.
+- If locally stored data is corrupted or the version is upgraded, the system shall reset to its initial state and prompt the user; the page must not fail to open altogether.
+
+## 9. Acceptance Checklist
+
+After development, each item is checked off; delivery requires all items to pass.
+
+### 9.1 Functional acceptance
+
+- [ ] The question bank can be practiced by topic, by ability indicator, and in random mode; answers and explanations appear only after submission
+- [ ] All 73 flashcards flip and can be marked “Got it / Not yet familiar”; unfamiliar cards appear first
+- [ ] Wrong answers enter the wrong-answer notebook automatically and are marked overcome once reworked correctly
+- [ ] Case-question explanations point out the key clues in the scenario and the reasoning steps
+- [ ] The 100-question mock examination appears only in the WorkBuddy full edition and is not enabled in the public edition
+- [ ] The study plan suggests the day's practice from the weakest area; incomplete tasks carry no deduction
+
+### 9.2 Report-card acceptance
+
+- [ ] Each of the five indicators is weighted at 20%; below the threshold, “Not enough practice yet (n practiced / threshold)” is shown and no score is given
+- [ ] Only the most recent attempt at each question counts; rework does not farm scores
+- [ ] Worked example: 92, 84, 78, 88, and 73 give an overall assessment of 83 and the level “Gatekeeper”
+- [ ] Without a mock examination, “Practical Decision-Making” counts case questions only and says so; without wrong answers, “Memory Consolidation” carries no deduction
+- [ ] The weakest area is marked “← Practice this first” and links to the corresponding practice
+- [ ] Commentary from Guo Jing and Xiaolongnü displays correctly by score band and switches between Chinese and English in step
+
+### 9.3 Interface and data acceptance
+
+- [ ] Home-page entry points are complete, and no unresponsive mock-examination button appears in the public edition
+- [ ] The report-card modal opens and closes, and the mobile layout does not overflow
+- [ ] The free-edition mask hides the breakdown, and masked scores are absent from the front-end data
+- [ ] The share image is 1080 × 1350 and contains no name, account, or other personal data
+- [ ] Learning records are stored locally only; clearing asks for confirmation first and returns the report card to its not-yet-unlocked state
+- [ ] Switching between Chinese and English leaves progress, scores, and wrong-answer records unchanged
+
+### 9.4 Non-functional acceptance
+
+- [ ] Layout is correct in mainstream mobile and desktop browsers, with no horizontal overflow
+- [ ] The report card shows the correct score as soon as it opens, with no jump on update
+- [ ] The modal is keyboard-operable, and the level is labelled in text as well as colour
+
+## 10. Out of Scope
+
+The following are outside this specification, and developers must not add them on their own initiative:
+
+- Advanced-edition pricing, payment flow, and refund rules (to be confirmed separately by the product owner).
+- User account registration, sign-in, and cloud synchronisation of scores.
+- Uploading learning records or personal data to a server.
+- Enabling the mock examination in the public edition.
+- Adding ability indicators not defined in this document, or changing the five weights and unlock thresholds.
+- Registering users for the examination or guaranteeing that they will pass.
+
+## Appendix: How the Five-Part Framework Maps to This Specification
+
+This specification is organised around a five-part framework: requirements analysis, PRD writing, agent design, project practice, and product thinking. The table below shows where each part is addressed in this document and where its evidence lies; this appendix states the correspondence only and assigns no self-scores.
+
+| Framework item | Correspondence in this specification | Evidence |
+|---|---|---|
+| Requirements analysis | Pain-point table, user stories, priorities | Chapter 2 |
+| PRD writing | Complete definition of product, functions, interface, data, and acceptance | Chapters 1, 3, 4, 5, and 9 |
+| Agent design | Division of roles between Guo Jing and Xiaolongnü, commentary rules, and rhyme-prompt logic | 3.8, 3.1, 3.2 |
+| Project practice | The existing system of 250 questions, 73 flashcards, case questions, wrong-answer notebook, and 100-question mock examination | 1.2, Chapter 3 |
+| Product thinking | Free versus Advanced editions, public versus full edition, privacy principles | Chapter 7, 1.2, 5.3 |
+
+Notes:
+
+- Requirements analysis answers “for whom, and what problem is being solved,” and corresponds to the pain points and user stories in Chapter 2.
+- PRD writing answers “what is to be built, and to what standard does it count as done,” and corresponds to the functional specification and the acceptance checklist in Chapter 9.
+- Agent design, in this system, means how Guo Jing and Xiaolongnü divide the work of prompting, commenting, and carrying the rhymes. The rules are set out in 3.8; developers select commentary by score band and do not generate commentary that has not been defined.
+- Project practice means the live question bank, flashcards, case questions, wrong-answer notebook, and full-edition mock examination; this specification adds the report card and study plan on that baseline.
+- Product thinking means the value distinction of giving the overall assessment in the free edition and the breakdown in the Advanced edition, and the division of labour by which the public edition serves indexing while the full edition serves the mock examination. Until the price is settled, it is not written into this document.
