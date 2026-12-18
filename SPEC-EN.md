@@ -12,7 +12,7 @@
 | Editions covered | Free edition, Advanced edition, WorkBuddy full edition |
 | Intended location | `SPEC.md` in the GitHub `aigp-prep` repository |
 
-This document defines the product, functional, interface, data, and acceptance specifications for the AIGP Exam Preparation System. Developers shall implement against this document. Any price, payment method, or Advanced-edition activation link not defined here shall be marked “to be confirmed by the product owner” and must not be filled in by the developer.
+This document defines the product, functional, interface, data, and acceptance specifications for the AIGP Exam Preparation System. Developers shall implement against this document. The Advanced-edition price is RMB 1200; payment and activation follow the current flow on the main site, and the public showcase does not show the price or payment flow.
 
 ## 1. Product Overview and Target Users
 
@@ -32,7 +32,7 @@ The system's distinction is not that it lists knowledge, but that it turns hard-
 | Wrong-answer notebook | Automatically collects incorrectly answered questions |
 | Mock examination | 100 questions, available only in the WorkBuddy full edition |
 | Languages | Chinese and English editions |
-| Advanced edition | Paid; price to be confirmed by the product owner |
+| Advanced edition | Paid, RMB 1200, payment and activation on the main site |
 
 The public edition exists so that search engines can index the content and new users can try the system; the mock examination is deliberately disabled in the public edition and enabled only in the WorkBuddy full edition. This distinction must not be changed without the product owner's consent.
 
@@ -106,6 +106,7 @@ The public edition exists so that search engines can index the content and new u
 - The notebook can be filtered by topic and ability indicator, and rework can begin with one tap.
 - The pass rate on reworked wrong answers feeds the “Memory Consolidation” indicator.
 - If the user has never answered incorrectly, the notebook shows an empty-state explanation and no points are deducted for it.
+- Viewing and reworking the wrong-answer notebook is an Advanced-edition feature; the free edition collects incorrectly answered questions automatically, and viewing them requires the Advanced edition.
 
 ### 3.4 Case questions
 
@@ -268,7 +269,7 @@ When the report card is opened, the system recalculates immediately from the loc
 |---|---|---|
 | Question-bank practice (250 questions) | Available | Available |
 | Flashcards (73 cards) | Available | Available |
-| Wrong-answer notebook | Available | Available |
+| Wrong-answer notebook | Collected automatically; viewing requires the Advanced edition | Available |
 | Case questions | Available | Available |
 | Study plan | Basic suggestions | Review order arranged from the breakdown |
 | Ability report card: overall assessment and level | Visible | Visible |
@@ -278,7 +279,7 @@ When the report card is opened, the system recalculates immediately from the loc
 | Mock examination (100 questions) | Not provided | Provided in the WorkBuddy full edition |
 | Share image | Can be saved, with the visible range | Can be saved, with the full breakdown |
 
-The Advanced-edition price, payment method, and activation link are to be confirmed by the product owner; this document contains no price figures.
+The Advanced-edition price is RMB 1200; the payment method and activation flow follow the main site, and the public showcase does not show the price, payment, or activation link.
 
 ## 8. Non-Functional Requirements
 
@@ -345,7 +346,7 @@ After development, each item is checked off; delivery requires all items to pass
 
 The following are outside this specification, and developers must not add them on their own initiative:
 
-- Advanced-edition pricing, payment flow, and refund rules (to be confirmed separately by the product owner).
+- Advanced-edition pricing (RMB 1200) and payment flow follow the current implementation on the main site; refund rules are to be confirmed separately by the product owner.
 - User account registration, sign-in, and cloud synchronisation of scores.
 - Uploading learning records or personal data to a server.
 - Enabling the mock examination in the public edition.
@@ -370,4 +371,4 @@ Notes:
 - PRD writing answers “what is to be built, and to what standard does it count as done,” and corresponds to the functional specification and the acceptance checklist in Chapter 9.
 - Agent design, in this system, means how Guo Jing and Xiaolongnü divide the work of prompting, commenting, and carrying the rhymes. The rules are set out in 3.8; developers select commentary by score band and do not generate commentary that has not been defined.
 - Project practice means the live question bank, flashcards, case questions, wrong-answer notebook, and full-edition mock examination; this specification adds the report card and study plan on that baseline.
-- Product thinking means the value distinction of giving the overall assessment in the free edition and the breakdown in the Advanced edition, and the division of labour by which the public edition serves indexing while the full edition serves the mock examination. Until the price is settled, it is not written into this document.
+- Product thinking means the value distinction of giving the overall assessment in the free edition and the breakdown in the Advanced edition, and the division of labour by which the public edition serves indexing while the full edition serves the mock examination. The price, RMB 1200, is shown only on the main site.
