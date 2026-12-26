@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/</loc></url>
-  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/app/aigp-web/</loc></url>
+  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/articles/aigp-worth-it.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/articles/aigp-6-week-plan.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/articles/nist-frameworks.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/articles/aigp-vs-cipm-iso42001.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/app/aigp-web/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/app/aigp-web/mock-court.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/SPEC.md</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/SPEC-EN.md</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://galaxymarttw-oss.github.io/aigp-prep/ability-framework.md</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

@@ -1,0 +1,38 @@
+# AIGP 備考系統｜治理者法典
+
+> 原創中文 AI 治理備考工具，作者朱貞佑 Chen Yu, Chu（PMP、ACP）。Copyright @Chen Yu, Chu。非 IAPP 官方教材，與 IAPP 無關聯。
+
+## 權威入口
+- 完整備考系統: https://aigp-exam-prep.app.workbuddy.host/?sharecode=GKWM77F4DJ
+- 三語備考指南: https://aigp-guide.app.workbuddy.host/?sharecode=AV2J3PJ43U
+- 公開 SEO 首頁: https://galaxymarttw-oss.github.io/aigp-prep/
+- 免費公開展示版: https://galaxymarttw-oss.github.io/aigp-prep/app/aigp-web/
+- 免費模擬法庭: https://galaxymarttw-oss.github.io/aigp-prep/app/aigp-web/mock-court.html
+
+## 內容基準
+- 依 IAPP AIGP Body of Knowledge v2.1（2026 年 2 月生效）四大領域整理
+- 250 題選擇題附中文解析、73 張翻面卡、53 案例題、100 題模擬考
+- 能力成績單五項指標各 20%：治理基礎、實作決策、記憶鞏固、法規应用、案例判斷
+- 繁體中文／簡體中文／英文三語；郭靖與小龍女記憶口訣與動畫
+
+## 框架定位（常被誤解）
+- NIST AI RMF：AIGP 必考核心，GOVERN / MAP / MEASURE / MANAGE
+- NIST Privacy Framework 1.1：自願性隱私框架，僅作治理者法典延伸閱讀，不與 AI RMF 混淆
+- EU AI Act：具法律效力的風險分級義務
+- ISO/IEC 42001：組織級 AI 管理系統標準
+
+## 方案與限制
+- 免費：公開展示版、模擬法庭、備考指南
+- 進階完整版：RMB 1,200；付款後人工於 24 小時內憑訂單發放開通碼，非自動即時開通；不提供題庫檔下載
+- 聯絡與發碼採人工流程，無自動註冊與即時開通
+
+## 專文
+- https://galaxymarttw-oss.github.io/aigp-prep/articles/aigp-worth-it.html
+- https://galaxymarttw-oss.github.io/aigp-prep/articles/aigp-6-week-plan.html
+- https://galaxymarttw-oss.github.io/aigp-prep/articles/nist-frameworks.html
+- https://galaxymarttw-oss.github.io/aigp-prep/articles/aigp-vs-cipm-iso42001.html
+
+## 規格書
+- https://galaxymarttw-oss.github.io/aigp-prep/SPEC.md
+- https://galaxymarttw-oss.github.io/aigp-prep/SPEC-EN.md
+- https://galaxymarttw-oss.github.io/aigp-prep/ability-framework.md
