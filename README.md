@@ -13,14 +13,22 @@ Copyright @Chen Yu, Chu
 | [GitHub Pages 首頁](https://galaxymarttw-oss.github.io/aigp-prep/) | 可被搜尋引擎收錄的公開入口與專文 |
 | [免費公開展示版](https://galaxymarttw-oss.github.io/aigp-prep/app/aigp-web/) | 純靜態展示，無題庫、無授權、無行銷 |
 | [免費模擬法庭](https://galaxymarttw-oss.github.io/aigp-prep/app/aigp-web/mock-court.html) | 真實情境裁決練習，永久免費 |
+| [備考打卡清單](https://galaxymarttw-oss.github.io/aigp-prep/app/aigp-web/checklist.html) | 對照 BoK v2.1 四大領域逐項自我檢查 |
+
+## 備考專文（可直接閱讀）
+
+- [AIGP 值不值得考？先算清三件事再報名](https://galaxymarttw-oss.github.io/aigp-prep/articles/aigp-worth-it.html) — 報名前先評估成本、適用對象與備考路徑
+- [6 週 AIGP 準備法：每週讀什麼、怎麼驗證](https://galaxymarttw-oss.github.io/aigp-prep/articles/aigp-6-week-plan.html) — 以 BoK v2.1 四大領域排定的週讀計畫
+- [NIST AI RMF、NIST Privacy Framework 與 EU AI Act 怎麼分？](https://galaxymarttw-oss.github.io/aigp-prep/articles/nist-frameworks.html) — 三套框架的角色與交集
+- [AIGP vs CIPM vs ISO/IEC 42001：三條路線差在哪？](https://galaxymarttw-oss.github.io/aigp-prep/articles/aigp-vs-cipm-iso42001.html) — 證照與管理系統標準的辨析
 
 ## 本倉庫檔案
 
-- `SPEC.md` / `SPEC-EN.md`：系統規格書（能力成績單五公式、郭靖／小龍女評語、免費與進階區分）
-- `ability-framework.md`：五項能力指標框架
+- [SPEC.md](https://galaxymarttw-oss.github.io/aigp-prep/SPEC.md) / [SPEC-EN.md](https://galaxymarttw-oss.github.io/aigp-prep/SPEC-EN.md)：系統規格書（能力成績單五公式、郭靖／小龍女評語、免費與進階區分）
+- [ability-framework.md](https://galaxymarttw-oss.github.io/aigp-prep/ability-framework.md)：五項能力指標框架
 - `aigp-governor-codex-public-20261214.zip`：可安心公開的乾淨展示包（19.34 MiB），解壓後詳見 `app/README.md`
-- `articles/`：搜尋友善的備考專文（AIGP 值不值得考、6 週計畫、框架辨析、證照比較）
-- `llms.txt`：給 AI 搜尋引用的結構化摘要
+- [sitemap.xml](https://galaxymarttw-oss.github.io/aigp-prep/sitemap.xml) / [robots.txt](https://galaxymarttw-oss.github.io/aigp-prep/robots.txt)：搜尋引擎收錄索引與抓取規則
+- [llms.txt](https://galaxymarttw-oss.github.io/aigp-prep/llms.txt)：給 AI 搜尋引用的結構化摘要
 
 ## 內容特色
 
